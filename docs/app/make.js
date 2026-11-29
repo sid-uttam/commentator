@@ -181,7 +181,7 @@ box.addEventListener('click', async e => {
   if (e.target.closest('[data-blank]')) { e.preventDefault(); start('picks'); return; }
   if (e.target.closest('[data-ivquit]')) { e.preventDefault(); iv = null; pick = null; try { sessionStorage.removeItem(IV); } catch (x) {} starters(); return; }
   if (e.target.closest('[data-rsstop]')) { e.preventDefault(); finishReasons(); return; }
-  const rvt = e.target.closest('[data-rvtitle],[data-rvvis],[data-rvsave],[data-rvtweak],[data-rvagain],[data-rvmore],[data-rvquit],[data-rvrate],[data-rvfix],[data-rvgrow]');
+  const rvt = e.target.closest('[data-rvtitle],[data-rvvis],[data-rvsave],[data-rvtweak],[data-rvagain],[data-rvmore],[data-rvquit],[data-rvrate],[data-rvfix],[data-rvgrow],[data-rvbeat]');
   if (rvt && rv) { e.preventDefault(); return revealClick(rvt); }
   if (e.target.closest('[data-back]')) { e.preventDefault(); pick = null; into = null; starters(); scrollTo(0, 0); return; }
   const t = e.target.closest('button'); if (!t) return;
@@ -274,7 +274,7 @@ function payload() {
     visibility: k.visibility, copiedFrom: k.copiedFrom || null, edited: !!(k.edited || (k.copiedFrom && dirty) || !k.copiedFrom),
   };
   if (!docId && made) data.made = { how: made.how, secs: Math.round((Date.now() - made.t0) / 1000), ...(made.takes > 1 ? { takes: made.takes } : {}), ...(made.tweaked ? { tweaked: true } : {}), ...(made.reads ? { reads: { shown: made.reads.shown, spot: made.reads.spot, notquite: made.reads.notquite, wrong: made.reads.wrong },
-                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}) };
+                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}), ...(made.beats ? { beats: made.beats } : {}) };
   return data;
 }
 // "Ask for one" from an empty Discover search: register the ask (signing in first if needed), don't just open Make.
@@ -516,6 +516,7 @@ async function ivDraft(again) {
            noticed: String(kd.noticed || '').trim(), anticipation: kept ? prev.anticipation : String(kd.anticipation || '').trim(),
            reads: kept ? prev.reads : fresh };
     rv.k = kFromDraft(kd);
+    rv.beats = again || grown ? null : makeBeats(kd, rv); rv.beat = 0; rv.beatMax = 0;
     rv.reads.filter(r => r.r === 'spot' && r.kind !== 'tension').forEach(r => addPrinciple(r));
     starTop3(rv.k, base.turns);
     k = rv.k; made = { how: 'interview', t0: rv.t0, takes: take, ...(rv.mode ? { mode: rv.mode } : {}) };
@@ -537,6 +538,7 @@ let rv = null;   // { topic, turns, t0, take, titles, noticed, more, k }
 const TYPE_WORD = { picks: 'picks', sources: 'sources', playbook: 'steps' };
 function renderReveal() {
   k = rv.k;
+  if (rv.beats && rv.beat < rv.beats.length) return renderBeat();
   const label = SHAPE_LABEL[k.shape] || 'Keycard';
   const n = k.sections.reduce((a, x) => a + x.items.length, 0) + k.sources.length;
   const first = (myName() || '').split(' ')[0] || 'you';
@@ -544,13 +546,7 @@ function renderReveal() {
     <div class="rv-ready"><span class="rv-spark">✦</span> Your keycard is ready${rv.take > 1 ? ` <small>· take ${rv.take}</small>` : ''}</div>
     ${rv.anticipation ? `<div class="rv-antic"><span class="label">Here's what I think you're making</span><p>${esc(rv.anticipation)}</p></div>` : ''}
     ${(rv.reads || []).length ? `<div class="rv-reads"><span class="label">What I noticed about how you choose</span>
-      ${rv.reads.map((r, i) => `<div class="rv-read${r.r === 'wrong' ? ' off' : ''}">
-        <span class="rv-kind">${READ_LABEL[r.kind]}</span><p>${esc(r.text)}</p>
-        ${r.evidence ? `<small class="rv-ev">From what you said: “${esc(cleanEv(r.evidence))}”</small>` : ''}
-        ${r.r === 'notquite' && !r.fixed ? `<div class="rv-fix"><input data-rvfixin="${i}" maxlength="120" placeholder="What's closer? (optional)"><button type="button" class="kc-btn" data-rvfix="${i}">Add</button></div>`
-          : r.r ? `<small class="rv-done">${READ_DONE[r.r](r)}</small>`
-          : `<div class="rv-rate">${[['spot', 'Spot on'], ['notquite', 'Not quite'], ['wrong', 'Wrong']].map(([v, l]) => `<button type="button" data-rvrate="${i}:${v}">${l}</button>`).join('')}</div>`}
-      </div>`).join('')}
+      ${rv.reads.map((r, i) => readHtml(r, i)).join('')}
       <p class="kc-fine">Everything on the keycard is what you said. ${rv.reads.length === 1 ? 'This is my read' : 'These are my reads'} on it: tell me if I've got you right.</p></div>`
     : rv.noticed ? `<div class="rv-noticed"><span class="label">What I noticed</span><p>${esc(rv.noticed)}</p></div>` : ''}
     ${rv.titles.length > 1 ? `<div class="rv-titles"><span class="label">Pick a title</span>
@@ -586,6 +582,53 @@ function renderReveal() {
     <p class="kc-fine" style="text-align:center"><a href="#" data-rvquit style="color:var(--faint)">Start over</a></p>
   </section>`;
 }
+// One read, with its Spot on / Not quite / Wrong buttons. Used on the reveal page and on the "What I noticed" beat.
+function readHtml(r, i, big) {
+  return `<div class="rv-read${r.r === 'wrong' ? ' off' : ''}${big ? ' bt-read' : ''}">
+        <span class="rv-kind">${READ_LABEL[r.kind]}</span><p>${esc(r.text)}</p>
+        ${r.evidence ? `<small class="rv-ev">From what you said: “${esc(cleanEv(r.evidence))}”</small>` : ''}
+        ${r.r === 'notquite' && !r.fixed ? `<div class="rv-fix"><input data-rvfixin="${i}" maxlength="120" placeholder="What's closer? (optional)"><button type="button" class="kc-btn" data-rvfix="${i}">Add</button></div>`
+          : r.r ? `<small class="rv-done">${READ_DONE[r.r](r)}</small>`
+          : `<div class="rv-rate">${[['spot', 'Spot on'], ['notquite', 'Not quite'], ['wrong', 'Wrong']].map(([v, l]) => `<button type="button" data-rvrate="${i}:${v}">${l}</button>`).join('')}</div>`}
+      </div>`;
+}
+
+// ---------- the beats: a few short moments before the keycard ----------
+// 1. Your line (their best sentence, word for word). 2. What I noticed (the strongest read, rated here).
+// 3. Where you stand (the usual way vs theirs). Any beat with nothing real is left out; fewer than 2 → straight to the card.
+// Only on a fresh draft: never on another take or a tip that grew into a list. Skip to card is always there.
+function makeBeats(kd, r) {
+  const b = [];
+  const line = String(kd.line || '').trim().replace(/^["“'‘]+|["”'’]+$/g, '').trim();
+  const same = (a, c) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === String(c || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (line && line.length <= 160 && !same(line, kd.idea)) b.push({ kind: 'line', text: line });
+  let i = r.reads.findIndex(x => r.noticed && same(x.text, r.noticed));
+  if (i < 0) i = r.reads.findIndex(x => x.kind !== 'tension');
+  if (i < 0 && r.reads.length) i = 0;
+  if (i >= 0) b.push({ kind: 'read', i });
+  const st = kd.stand && typeof kd.stand === 'object' ? kd.stand : {};
+  const usual = String(st.usual || '').trim(), yours = String(st.yours || '').trim();
+  if (usual && yours && !same(usual, yours)) b.push({ kind: 'stand', usual, yours });
+  return b.length >= 2 ? b : null;
+}
+function renderBeat() {
+  const b = rv.beats[rv.beat], last = rv.beat === rv.beats.length - 1;
+  const r = b.kind === 'read' ? rv.reads[b.i] : null;
+  const body = b.kind === 'line' ? `<span class="label">Your line</span><p class="bt-big">“${esc(b.text)}”</p><p class="bt-sub">You said this. It's the line people will remember.</p>`
+    : b.kind === 'read' ? (r ? `<span class="label">What I noticed</span>${readHtml(r, b.i, true)}` : '')
+    : `<span class="label">Where you stand</span>
+       <div class="bt-way"><small>The usual way</small><p>${esc(b.usual)}</p></div>
+       <div class="bt-way bt-yours"><small>Your way</small><p class="bt-big">${esc(b.yours)}</p></div>`;
+  box.innerHTML = `<section class="bt">
+    <div class="bt-bars" aria-hidden="true">${rv.beats.map((_, i) => `<span${i <= rv.beat ? ' class="on"' : ''}></span>`).join('')}<span></span></div>
+    <div class="bt-top"><span class="rv-ready"><span class="rv-spark">✦</span> Your keycard is almost ready</span>
+      <button type="button" class="bt-skip" data-rvbeat="skip">Skip to card</button></div>
+    <div class="bt-body" aria-live="polite">${body}</div>
+    <div class="bt-nav">${rv.beat ? `<button type="button" class="kc-btn" data-rvbeat="back">Back</button>` : ''}
+      <button type="button" class="kc-btn kc-btn-main" data-rvbeat="next">${last ? 'See my keycard' : 'Next'}</button></div>
+  </section>`;
+}
+
 // Evidence as one clean phrase: no stray quote marks, several quotes joined with " · ".
 const cleanEv = e => String(e || '').replace(/["“”]/g, '').replace(/\s*;\s*/g, ' · ').replace(/\s+/g, ' ').trim().replace(/^./, c => c.toUpperCase());
 const READ_LABEL = { pattern: 'A pattern I noticed', guess: 'My guess: is this right?', tension: 'Something that pulls two ways' };
@@ -606,6 +649,16 @@ async function revealClick(t) {
            q: "Love it. What are 3 or 4 more places like this you'd send a friend to, and what makes each one worth it?" };
     rv = null; try { sessionStorage.setItem(IV, JSON.stringify(iv)); } catch (e) {}
     window.scrollTo(0, 0); return renderIv();
+  }
+  if (t.dataset.rvbeat !== undefined) {
+    const n = rv.beats ? rv.beats.length : 0, a = t.dataset.rvbeat;
+    if (n) {
+      rv.beat = a === 'back' ? Math.max(0, rv.beat - 1) : a === 'skip' ? n : Math.min(n, rv.beat + 1);
+      rv.beatMax = Math.max(rv.beatMax || 0, Math.min(rv.beat, n - 1));
+      if (rv.beat >= n && made) made.beats = { n, seen: rv.beatMax + 1, kinds: rv.beats.map(x => x.kind), ...(a === 'skip' ? { skipped: true } : {}) };
+      try { sessionStorage.setItem(IV, JSON.stringify({ reveal: rv })); } catch (e) {}
+    }
+    renderReveal(); window.scrollTo(0, 0); return;
   }
   if (t.dataset.rvfix !== undefined) {   // "not quite" → their own words become the rule
     const r = rv.reads[+t.dataset.rvfix], v = (box.querySelector(`[data-rvfixin="${t.dataset.rvfix}"]`) || {}).value || '';
