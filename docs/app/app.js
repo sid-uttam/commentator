@@ -338,7 +338,7 @@ export function askContext(k, brief) {
     const items = (sec.items || []).filter(i => i.name || i.copy);
     if (!items.length) return;
     L.push('', `## ${sec.title || 'Items'}`);
-    items.forEach(i => L.push(`- ${i.name || ''}${i.star ? ' (one of the owner\'s top 3)' : ''}${i.type ? ` [${i.type}]` : ''}${i.why ? `: ${i.why}` : ''}${i.copy ? `\n  Exact text: ${String(i.copy).slice(0, 600)}` : ''}`));
+    items.forEach(i => L.push(`- ${i.name || ''}${i.star ? ' (one of the owner\'s top 3)' : ''}${i.standout ? ' (the bit most people miss)' : ''}${i.type ? ` [${i.type}]` : ''}${i.why ? `: ${i.why}` : ''}${i.copy ? `\n  Exact text: ${String(i.copy).slice(0, 600)}` : ''}`));
   });
   const src = (k.sources || []).filter(x => x.name && !/google news search/i.test(x.name));
   if (src.length) { L.push('', '## Sources the owner follows'); src.forEach(x => L.push(`- ${x.name}${x.why ? `: ${x.why}` : ''}`)); }
@@ -579,12 +579,14 @@ export function itemRow(it, mark) {
   // A reason is the owner's words; a Maps category ("Ramen restaurant") is just a label, so it shows as a small tag.
   const meta = it.why ? clampWhy(it.why) : it.type ? `<span class="kc-tag">${esc(it.type)}</span>` : esc(u ? new URL(u).hostname.replace(/^www\./, '') : '');
   const yours = mark && !it.from ? `<span class="kc-yours">${esc(mark)}</span>` : '';   // mark: e.g. "added by Arjun"
-  const t = `<span class="kc-row-t">${esc(it.name || u)}${yours}</span>${meta ? `<span class="kc-row-m">${meta}</span>` : ''}`;
+  const hi = it.standout ? '<span class="kc-standout">The bit most people miss</span>' : '';
+  const t = `${hi}<span class="kc-row-t">${esc(it.name || u)}${yours}</span>${meta ? `<span class="kc-row-m">${meta}</span>` : ''}`;
+  const cls = it.standout ? ' kc-row-hi' : '';
   if (it.copy) {
-    return `<div class="kc-row kc-row-copy">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="kc-row-a">${t}</a>` : t}
+    return `<div class="kc-row kc-row-copy${cls}">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener" class="kc-row-a">${t}</a>` : t}
       <div class="kc-copybox"><pre>${esc(it.copy)}</pre><button type="button" class="kc-copybtn" data-copytext>Copy</button></div></div>`;
   }
-  return u ? `<a class="kc-row" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<div class="kc-row">${t}</div>`;
+  return u ? `<a class="kc-row${cls}" href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : `<div class="kc-row${cls}">${t}</div>`;
 }
 // A long reason shows its first sentence; tap "more" for the rest. Nothing is cut, it just isn't all on screen at once.
 function clampWhy(why) {
@@ -615,10 +617,34 @@ export function tipBlock(k) {
   const where = place ? place.replace(/^.*?\bat\s+/, '') : (['Food', 'Travel'].includes(k.subject) && /\bat\s+[A-Z]/.test(k.title || '') ? k.title.replace(/^.*?\bat\s+/, '').split(',')[0] : '');
   return `<section class="kc-tip">
     ${(k.facts || []).length ? `<div class="kc-facts">${k.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : ''}
-    ${items.map(it => `<div class="kc-tip-i"><b>${esc(it.name)}</b>${it.why ? `<p>${esc(it.why)}</p>` : ''}</div>`).join('')}
+    ${items.map(it => `<div class="kc-tip-i${it.standout ? ' kc-row-hi' : ''}">${it.standout ? '<span class="kc-standout">The bit most people miss</span>' : ''}<b>${esc(it.name)}</b>${it.why ? `<p>${esc(it.why)}</p>` : ''}</div>`).join('')}
     ${(k.sections || []).filter(isRules).flatMap(s => s.items || []).slice(0, 3).map(it => `<div class="kc-tip-rule">✓ ${esc(it.name)}</div>`).join('')}
     ${where ? `<a class="kc-btn kc-btn-main kc-tip-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(where)}" target="_blank" rel="noopener">Open in Maps</a>` : ''}
   </section>`;
+}
+// The card face: one bold, colourful card per keycard. A colour block per subject with the title and big idea,
+// then the moves (numbered for a playbook), the bit most people miss (highlighted), Try this, and the owner's rules folded.
+// Used on the card page for keycards short enough to fit on one screen, and on the reveal, where it builds itself in.
+const FACE = { Food: ['#9A3412', '#FED7AA'], Travel: ['#075985', '#BAE6FD'], Sport: ['#14532D', '#86EFAC'], Fitness: ['#9F1239', '#FECDD3'],
+  'Money & tech': ['#3730A3', '#C7D2FE'], 'Pop culture': ['#86198F', '#F5D0FE'], Learning: ['#115E59', '#99F6E4'], 'Life & work': ['#713F12', '#FDE68A'], Other: ['#334155', '#CBD5E1'] };
+export const faceFits = (k, sections) => { const n = sections.filter(s => !isRules(s)).reduce((a, s) => a + s.items.length, 0);
+  return n > 0 && n <= 10 && (k.shape || '') !== 'sources' && !(k.sources || []).filter(s => s.name || s.url).length; };
+export function cardFace(k, o = {}) {
+  const [bg, tint] = FACE[k.subject] || FACE.Other;
+  const secs = o.sections || k.sections || [], rules = secs.filter(isRules), rest = secs.filter(s => !isRules(s));
+  const tip = isTip({ ...k, sections: secs }), steps = k.shape === 'playbook' && !tip;
+  const label = [tip ? 'Quick tip' : SHAPE_LABEL[k.shape] || 'Keycard', k.subject].filter(Boolean).join(' · ');
+  const row = it => itemRow(it, o.mark);
+  const body = tip ? tipBlock({ ...k, sections: secs }) : rest.map(s => `${rest.length > 1 && s.title ? `<div class="kf-label">${esc(s.title)}</div>` : ''}${
+    s.items.map((it, i) => steps ? `<div class="kf-step"><span class="kf-n">${i + 1}</span>${row(it)}</div>` : row(it)).join('')}`).join('');
+  return `<article class="kf${o.build ? ' kf-build' : ''}" style="--kf-bg:${bg};--kf-tint:${tint}">
+    <header class="kf-top"><div class="kf-eye">${esc(label)}${o.by ? ` · by ${esc(o.by)}` : ''}</div>
+      <h1 class="kf-title">${esc(k.title)}</h1>
+      ${k.idea ? `<p class="kf-idea">“${esc(k.idea)}”</p>` : k.tagline ? `<p class="kf-idea">${esc(k.tagline)}</p>` : ''}</header>
+    <div class="kf-body">${tip ? '' : factsRow(k)}${body}
+      ${k.try ? `<div class="kf-try"><span>Try this</span><p>${esc(k.try)}</p></div>` : ''}
+      ${tip ? '' : rules.map(r => fold(r.title || 'How I think about it', r.items.map(row), false)).join('')}</div>
+  </article>`;
 }
 // Sections as tabs: one at a time, headlines first, the reason one tap away. Prompts and links keep their own rows.
 export const factsRow = k => (k.facts || []).length ? `<div class="kc-facts">${k.facts.map(f => `<span>${esc(f)}</span>`).join('')}</div>` : '';

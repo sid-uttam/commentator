@@ -1,7 +1,7 @@
 // A keycard someone made: /k/?id=<doc id>  (also /u/<id>/, the shareable page with a proper link preview)
 // One layout for every shape: who made it and how fresh it is, then the most useful thing first.
 //   Picks: the list first, "what's new" after it.  Sources: "right now" first.  Playbook: numbered steps + copy boxes.
-import { loadKeycard, mountActions, onUser, esc, itemRow, fold, isRules, rulesCard, sectionTabs, isTip, tipBlock, factsRow, briefingCard, keycardUrl, makeUrl, share, kcHash,
+import { cardFace, faceFits, loadKeycard, mountActions, onUser, esc, itemRow, fold, isRules, rulesCard, sectionTabs, isTip, tipBlock, factsRow, briefingCard, keycardUrl, makeUrl, share, kcHash,
          markChecked, ago, toast, ROOT, live, SHAPE_LABEL, whoFor, mountAsk, askContext, versionsOf, versionsHTML, markNew, hasLive, LIVE_BADGE, saveKeycard } from './app.js';
 
 const box = document.getElementById('kc');
@@ -69,7 +69,18 @@ async function show() {
   const start = top.length ? `<section class="card kc-start"><div class="kc-h"><span class="label">Start here: ${esc(first)}'s top ${top.length}</span></div>
       ${top.map(it => itemRow(it)).join('')}</section>` : '<div id="starthint"></div>';
 
-  box.innerHTML = `
+  // Short keycards (most new ones) get the card face: one bold, colourful screen. Long lists keep the explorer layout.
+  const face = faceFits(k, sections) && !(cf && cf.live);
+  if (face) {
+    box.innerHTML = `${cardFace({ ...k, shape }, { sections, by: first, mark: cf && `added by ${first}` })}
+    <div class="kf-meta">${cf ? `Based on <a href="${esc(keycardUrl(cf.id))}">${esc(cf.by)}'s keycard</a>` : ''}${stale ? `<span class="kc-stale">Not checked for ${Math.round(days / 30)} months</span>` : fresh ? `<span class="kc-fresh">${fresh}</span>` : ''}${k.tested ? `<span>Tested with ${esc(k.tested)}</span>` : ''}</div>
+    ${tip ? `<p class="kc-fine" id="grownudge" hidden>Add a few more and this becomes a list people can follow. <a href="${esc(makeUrl(docId))}" style="color:var(--accent)">Add more ›</a></p>` : ''}
+    <div class="kc-actions" id="acts"></div>
+    <div id="mine"></div>
+    <div id="links"></div>
+    <div id="live"></div>
+    <div id="ask" class="kc-ask-end"></div>`;
+  } else box.innerHTML = `
     <section class="kc-hero">
       <div class="eyebrow">${esc([tip ? 'Quick tip' : SHAPE_LABEL[shape], k.subject].filter(Boolean).join(' · ') || 'Keycard')}${hasLive(k) ? ' ' + LIVE_BADGE : ''}</div>
       <h1 class="display kc-title">${esc(k.title)}</h1>

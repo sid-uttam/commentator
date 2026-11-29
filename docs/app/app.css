@@ -300,6 +300,55 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .rv-v b{font:600 14px/1.2 Inter,system-ui,sans-serif}.rv-v small{font-size:11px;line-height:1.3;color:var(--faint)}
 .rv-v.on{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
 .rv-more{display:flex;flex-direction:column;gap:8px}
+/* The interview: your card taking shape */
+.iv-shape{margin-top:14px;background:#12171E;border:1px dashed var(--line2);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.iv-shape-t{font:800 17px/1.25 Inter,system-ui,sans-serif;color:var(--ink)}
+.iv-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.iv-chips span{font:600 13px/1 Inter,system-ui,sans-serif;color:var(--ink2);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:7px 11px}
+.iv-chips .iv-gem{color:#1A1300;background:var(--accent);border-color:var(--accent);animation:ivPop .6s ease both}
+.iv-miss small{font-size:12px;color:var(--faint);margin-right:2px}
+.iv-miss span{background:none;border-style:dashed;color:var(--muted);font-weight:500}
+@keyframes ivPop{0%{opacity:0;transform:scale(.6)}70%{transform:scale(1.08)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.iv-gem{animation:none}}
+/* The card face: one bold, colourful card (colour by subject) */
+.kf{border-radius:22px;overflow:hidden;background:var(--kf-bg);display:flex;flex-direction:column}
+.kf-top{padding:20px 20px 18px;display:flex;flex-direction:column;gap:10px}
+.kf-eye{font:700 11px/1.3 Inter,system-ui,sans-serif;letter-spacing:1.6px;text-transform:uppercase;color:var(--kf-tint)}
+.kf-title{margin:0;font:800 32px/1.06 Inter,system-ui,sans-serif;letter-spacing:-.8px;color:#fff}
+.kf-idea{margin:0;font:600 18px/1.4 Inter,system-ui,sans-serif;color:#fff}
+.kf-body{background:var(--bg);margin:0 8px 8px;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.kf-body .kc-row{border-top:0;padding:6px 0}
+.kf-body .kc-row.kc-row-hi{padding:10px 12px}
+.kf-label{font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.kf-step{display:flex;gap:12px;align-items:flex-start}
+.kf-step .kc-row{flex:1;min-width:0}
+.kf-n{font:800 20px/1.5 Inter,system-ui,sans-serif;color:var(--kf-tint);min-width:14px}
+.kf-try{border-top:1px solid var(--line);padding-top:10px;display:flex;flex-direction:column;gap:3px}
+.kf-try span{font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:var(--kf-tint)}
+.kf-try p{margin:0;font:600 15px/1.45 Inter,system-ui,sans-serif;color:var(--ink)}
+.kf-body .kc-tip{background:none;border:0;padding:0}
+.kc-tip-i.kc-row-hi{background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:12px;padding:10px 12px}
+.kf-meta{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--faint);margin:-4px 2px 0}
+.kf-meta a{color:var(--accent)}
+/* The reveal: the card builds itself in */
+.kf-build{animation:kfRise .7s cubic-bezier(.2,.8,.2,1) both}
+.kf-build .kf-eye,.kf-build .kf-title{animation:rvIn .5s .45s ease both}
+.kf-build .kf-idea{animation:rvIn .5s .85s ease both}
+.kf-build .kf-body>*{animation:rvIn .45s 1.3s ease both}
+.kf-build .kf-body>*:nth-child(2){animation-delay:1.6s}
+.kf-build .kf-body>*:nth-child(3){animation-delay:1.9s}
+.kf-build .kf-body>*:nth-child(4){animation-delay:2.2s}
+.kf-build .kf-body>*:nth-child(5){animation-delay:2.5s}
+.kf-build .kf-body>*:nth-child(n+6){animation-delay:2.8s}
+.kf-build .kc-row-hi{animation:kfGlow 1.2s 3.1s ease}
+@keyframes kfRise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kfGlow{50%{box-shadow:0 0 0 6px rgba(242,169,59,.35)}}
+@media (prefers-reduced-motion:reduce){.kf-build,.kf-build *{animation:none!important}}
+/* "The bit most people miss": the one item the AI spotted and the owner confirmed */
+.kc-row.kc-row-hi{background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:12px;padding:10px 12px}
+.kc-standout{display:block;font:700 11px/1.2 Inter,system-ui,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.bt-mid{margin:0;font:700 24px/1.3 Inter,system-ui,sans-serif;letter-spacing:-.2px;color:var(--ink)}
+.bt-rate2{grid-template-columns:repeat(2,1fr)}
 /* "Try this": the one thing a reader can do next time */
 .kc-try{background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
 .kc-try .label{color:var(--accent)}

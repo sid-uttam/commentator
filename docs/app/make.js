@@ -1,5 +1,5 @@
 // Make or edit a keycard: /make/ (new) or /make/?id=<doc id> (edit). Never a blank page: start from a shape or a copy.
-import { onUser, signIn, signInSheet, noteStart, searchKeycards, saveAsk, loadKeycard, saveKeycard, deleteKeycard, keycardUrl, esc, toast, ROOT, live, SUBJECTS, catOf, aiUrl, askAI, itemRow, myName, SHAPE_LABEL, fold, isRules, rulesCard, sectionTabs, isTip, tipBlock, factsRow } from './app.js';
+import { cardFace, onUser, signIn, signInSheet, noteStart, searchKeycards, saveAsk, loadKeycard, saveKeycard, deleteKeycard, keycardUrl, esc, toast, ROOT, live, SUBJECTS, catOf, aiUrl, askAI, itemRow, myName, SHAPE_LABEL, fold, isRules, rulesCard, sectionTabs, isTip, tipBlock, factsRow } from './app.js';
 
 const box = document.getElementById('ed');
 const params = new URLSearchParams(location.search);
@@ -182,7 +182,7 @@ box.addEventListener('click', async e => {
   if (e.target.closest('[data-blank]')) { e.preventDefault(); start('picks'); return; }
   if (e.target.closest('[data-ivquit]')) { e.preventDefault(); iv = null; pick = null; try { sessionStorage.removeItem(IV); } catch (x) {} starters(); return; }
   if (e.target.closest('[data-rsstop]')) { e.preventDefault(); finishReasons(); return; }
-  const rvt = e.target.closest('[data-rvtitle],[data-rvvis],[data-rvsave],[data-rvtweak],[data-rvagain],[data-rvmore],[data-rvquit],[data-rvrate],[data-rvfix],[data-rvgrow],[data-rvbeat]');
+  const rvt = e.target.closest('[data-rvtitle],[data-rvvis],[data-rvsave],[data-rvtweak],[data-rvagain],[data-rvmore],[data-rvquit],[data-rvrate],[data-rvfix],[data-rvgrow],[data-rvbeat],[data-rvhid]');
   if (rvt && rv) { e.preventDefault(); return revealClick(rvt); }
   if (e.target.closest('[data-back]')) { e.preventDefault(); pick = null; into = null; starters(); scrollTo(0, 0); return; }
   const t = e.target.closest('button'); if (!t) return;
@@ -265,7 +265,7 @@ function focusLast(path) { const els = box.querySelectorAll(`[data-p^="${path}."
 let made = null;   // how this keycard was started, and when: { how, t0 }
 function payload() {
   const keep = it => (it.name || '').trim() || (it.url || '').trim() || (it.copy || '').trim();
-  const tidy = it => ({ name: (it.name || '').trim(), why: (it.why || '').trim(), url: (it.url || '').trim(), ...(it.type ? { type: it.type } : {}), ...(it.copy ? { copy: it.copy.trim() } : {}), ...(it.star ? { star: true } : {}), ...(it.from ? { from: true } : {}) });
+  const tidy = it => ({ name: (it.name || '').trim(), why: (it.why || '').trim(), url: (it.url || '').trim(), ...(it.type ? { type: it.type } : {}), ...(it.copy ? { copy: it.copy.trim() } : {}), ...(it.star ? { star: true } : {}), ...(it.standout ? { standout: true } : {}), ...(it.from ? { from: true } : {}) });
   const data = {
     title: k.title.trim(), tagline: k.tagline.trim(), idea: (k.idea || '').trim(), try: (k.try || '').trim(), subject: k.subject || '',
     format: k.format || '', facts: (k.facts || []).map(f => String(f).trim()).filter(Boolean).slice(0, 3),
@@ -275,7 +275,7 @@ function payload() {
     visibility: k.visibility, copiedFrom: k.copiedFrom || null, edited: !!(k.edited || (k.copiedFrom && dirty) || !k.copiedFrom),
   };
   if (!docId && made) data.made = { how: made.how, secs: Math.round((Date.now() - made.t0) / 1000), ...(made.takes > 1 ? { takes: made.takes } : {}), ...(made.tweaked ? { tweaked: true } : {}), ...(made.reads ? { reads: { shown: made.reads.shown, spot: made.reads.spot, notquite: made.reads.notquite, wrong: made.reads.wrong },
-                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}), ...(made.beats ? { beats: made.beats } : {}), ...(made.guesses ? { guesses: made.guesses } : {}) };
+                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}), ...(made.beats ? { beats: made.beats } : {}), ...(made.guesses ? { guesses: made.guesses } : {}), ...(made.hidden ? { hidden: made.hidden } : {}) };
   return data;
 }
 // "Ask for one" from an empty Discover search: register the ask (signing in first if needed), don't just open Make.
@@ -397,6 +397,17 @@ const IV = 'kc-interview';
 let iv = null;   // { topic, turns: [{q, a}], q }
 const ivSave = () => { try { sessionStorage.setItem(IV, JSON.stringify(iv)); } catch (e) {} };
 
+// "Your card is taking shape": what the interview has found so far, as chips. The gem glows; what's left is dashed.
+function shapeBox(state) {
+  const s = iv && iv.shape; if (!s || state === 'drafting' || !iv.turns.length) return '';
+  const pieces = (s.pieces || []).filter(Boolean), missing = (s.missing || []).filter(Boolean);
+  if (!pieces.length && !s.gem) return '';
+  return `<section class="iv-shape" aria-label="Your card so far"><span class="label">Your card is taking shape</span>
+    ${s.title ? `<b class="iv-shape-t">${esc(s.title)}</b>` : ''}
+    <div class="iv-chips">${pieces.map(p => `<span>${esc(p)}</span>`).join('')}${s.gem ? `<span class="iv-gem">✦ ${esc(s.gem)}</span>` : ''}</div>
+    ${missing.length ? `<div class="iv-chips iv-miss"><small>Still to find</small>${missing.map(p => `<span>${esc(p)}</span>`).join('')}</div>` : ''}
+  </section>`;
+}
 function renderIv(state, err) {
   const n = iv.turns.length;
   box.innerHTML = `<section class="iv">
@@ -414,6 +425,7 @@ function renderIv(state, err) {
              <button class="kc-btn kc-btn-quiet" type="button" data-ivskip>Ask me something else</button>
            </div>`}
       ${err ? `<div class="kc-banner">${esc(err)} <button class="kc-btn kc-btn-quiet" type="button" data-ivretry>Try again</button></div>` : ''}
+      ${shapeBox(state)}
       <p class="kc-fine">${state ? '' : n + 1 >= ivMax() ? 'Last question. ' : `Question ${n + 1} of ${ivMax()}. `}You'll see and edit everything before it's saved.
         <a href="#" data-ivquit style="color:var(--faint)">Stop</a></p>
     </section>`;
@@ -442,6 +454,7 @@ async function ivAsk() {
     // The AI says it's done in different ways ("DONE", "Done.", quotes, nothing at all once there's enough): all mean finish.
     if (d.done || /^\W*done\W*$/i.test(q) || (!q && iv.turns.length >= 4)) return ivDraft();
     const asked = new Set(iv.turns.map(t => qKey(t.q)));
+    if (d.shape && typeof d.shape === 'object') iv.shape = d.shape;   // the card taking shape (new worker only)
     if (q && asked.has(qKey(q))) return iv.turns.length >= 3 ? ivDraft() : (iv.q = 'Why do you do it this way?', ivSave(), renderIv());
     // Never leave a blank question: if the AI sends nothing back early on, ask a sensible one we haven't asked yet.
     // Stand-ins name their topic, so they never read as random.
@@ -472,6 +485,15 @@ function starTop3(nk, turns) {
 }
 
 // The draft, as a keycard the editor understands.
+// "The bit most people miss": the one item where the thing they undersold lives, highlighted on the card.
+const nrm = x => String(x || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+function markStandout(nk, hid) {
+  const want = nrm(hid && typeof hid === 'object' ? hid.item : '');
+  if (want.length < 3) return;
+  const all = nk.sections.flatMap(x => x.items);
+  const it = all.find(i => nrm(i.name) === want) || all.find(i => { const n = nrm(i.name); return n.length > 8 && (n.includes(want) || want.includes(n)); });
+  if (it) it.standout = true;
+}
 function kFromDraft(kd) {
   const shape = ['picks', 'sources', 'playbook'].includes(kd.shape) ? kd.shape : 'playbook';
   const item = i => ({ name: i.name || '', why: i.why || '', url: i.url || '', ...(i.copy ? { copy: i.copy } : {}), ...(i.star ? { star: true } : {}) });
@@ -482,6 +504,7 @@ function kFromDraft(kd) {
   if (!nk.sections.length && !nk.sources.length) nk.sections = [{ title: 'My picks', items: [blankItem()] }];
   nk.idea = String(kd.idea || '').trim().replace(/^["“”]+|["“”]+$/g, '');
   nk.try = String(kd.try || '').trim().replace(/^["“”]+|["“”]+$/g, '').slice(0, 160);
+  markStandout(nk, kd.hidden);
   nk.format = ['tip', 'list', 'playbook', 'story'].includes(kd.format) ? kd.format : '';
   nk.facts = (Array.isArray(kd.facts) ? kd.facts : []).map(f => String(f).trim()).filter(Boolean).slice(0, 3);
   const pr = (Array.isArray(kd.principles) ? kd.principles : []).filter(x => x && x.name).slice(0, 4).map(item);
@@ -545,32 +568,13 @@ const TYPE_WORD = { picks: 'picks', sources: 'sources', playbook: 'steps' };
 function renderReveal() {
   k = rv.k;
   if (rv.beats && rv.beat < rv.beats.length) return renderBeat();
+  setTimeout(() => { if (rv) rv.built = true; }, 0);   // the card builds itself in once; later re-renders (a new title, who can see it) don't replay it
   const label = SHAPE_LABEL[k.shape] || 'Keycard';
   const n = k.sections.reduce((a, x) => a + x.items.length, 0) + k.sources.length;
   const first = (myName() || '').split(' ')[0] || 'you';
   box.innerHTML = `<section class="rv">
     <div class="rv-ready"><span class="rv-spark">✦</span> Your keycard is ready${rv.take > 1 ? ` <small>· take ${rv.take}</small>` : ''}</div>
-    ${rv.anticipation ? `<div class="rv-antic"><span class="label">Here's what I think you're making</span><p>${esc(rv.anticipation)}</p></div>` : ''}
-    ${(rv.reads || []).length ? `<div class="rv-reads"><span class="label">What I noticed about how you choose</span>
-      ${rv.reads.map((r, i) => readHtml(r, i)).join('')}
-      <p class="kc-fine">Everything on the keycard is what you said. ${rv.reads.length === 1 ? 'This is my read' : 'These are my reads'} on it: tell me if I've got you right.</p></div>`
-    : rv.noticed ? `<div class="rv-noticed"><span class="label">What I noticed</span><p>${esc(rv.noticed)}</p></div>` : ''}
-    ${rv.titles.length > 1 ? `<div class="rv-titles"><span class="label">Pick a title</span>
-      ${rv.titles.map((t, i) => `<button type="button" class="rv-t${t === k.title ? ' on' : ''}" data-rvtitle="${i}">${esc(t)}</button>`).join('')}</div>` : ''}
-    <article class="rv-card">
-      <div class="eyebrow">${esc(isTip(k) ? 'Quick tip' : label)}${k.subject ? ' · ' + esc(k.subject) : ''}</div>
-      <h1 class="display kc-title">${esc(k.title)}</h1>
-      <div class="rv-by">by ${owner ? esc(first) : 'you'}</div>
-      ${k.idea ? `<p class="kc-idea">${esc(k.idea)}</p>` : k.tagline ? `<p class="kc-body">${esc(k.tagline)}</p>` : ''}
-      ${!isTip(k) ? factsRow(k) : ''}
-      ${k.try ? `<div class="kc-try"><span class="label">Try this</span><p>${esc(k.try)}</p></div>` : ''}
-      ${(() => { const top = k.sections.flatMap(x => x.items.filter(i => i.star)).slice(0, 3);
-        return top.length ? `<div class="rv-sec kc-start-in"><div class="label">Start here: ${esc(first)}'s top ${top.length}</div>${top.map(it => itemRow(it)).join('')}</div>` : ''; })()}
-      ${isTip(k) ? tipBlock(k) : k.sections.filter(isRules).map(sec => rulesCard(sec)).join('') + sectionTabs(k.sections.filter(sec => !isRules(sec)), it => itemRow(it))}
-      ${k.sources.length ? `<div class="rv-sec"><div class="label">Sources I follow</div>${k.sources.map(it => itemRow(it)).join('')}</div>` : ''}
-    </article>
-    <div class="rv-share"><span class="label">When you share it</span>
-      <div class="rv-wa"><b>${esc(k.title)}</b><span>${esc(label)} by ${esc(first)} · ${n} ${TYPE_WORD[k.shape] || 'things'} · Keycard</span></div></div>
+    ${cardFace(k, { by: owner ? first : 'you', build: !rv.built })}
     <div class="rv-actions">
       <div class="rv-vis" role="radiogroup" aria-label="Who can see it"><span class="label">Who can see it</span>
         ${[['public', 'Everyone', 'on Discover'], ['unlisted', 'Link only', 'people you send it to'], ['private', 'Just me', '']].map(([v, l, h]) =>
@@ -580,6 +584,15 @@ function renderReveal() {
       <button class="kc-btn" type="button" data-rvagain>Try another take</button></div>
       <p class="kc-fine">Everything on it came from your answers. Another take changes the shape and titles, never your picks or reasons.</p>
     </div>
+    ${rv.anticipation ? `<div class="rv-antic"><span class="label">Here's what I think you're making</span><p>${esc(rv.anticipation)}</p></div>` : ''}
+    ${(rv.reads || []).length ? `<div class="rv-reads"><span class="label">What I noticed about how you choose</span>
+      ${rv.reads.map((r, i) => readHtml(r, i)).join('')}
+      <p class="kc-fine">Everything on the keycard is what you said. ${rv.reads.length === 1 ? 'This is my read' : 'These are my reads'} on it: tell me if I've got you right.</p></div>`
+    : rv.noticed ? `<div class="rv-noticed"><span class="label">What I noticed</span><p>${esc(rv.noticed)}</p></div>` : ''}
+    ${rv.titles.length > 1 ? `<div class="rv-titles"><span class="label">Pick a title</span>
+      ${rv.titles.map((t, i) => `<button type="button" class="rv-t${t === k.title ? ' on' : ''}" data-rvtitle="${i}">${esc(t)}</button>`).join('')}</div>` : ''}
+    <div class="rv-share"><span class="label">When you share it</span>
+      <div class="rv-wa"><b>${esc(k.title)}</b><span>${esc(label)} by ${esc(first)} · ${n} ${TYPE_WORD[k.shape] || 'things'} · Keycard</span></div></div>
     ${isTip(k) && (k.shape || 'picks') === 'picks' ? `<section class="rv-grow"><b>Make this the first of your go-to spots?</b>
       <p>One tip is nice. A list people can come back to, and follow as you add to it, is better. Two quick questions.</p>
       <button type="button" class="kc-btn" data-rvgrow>Grow it into a list</button></section>` : ''}
@@ -601,7 +614,7 @@ function readHtml(r, i, big) {
 }
 
 // ---------- the beats: a few short moments before the keycard ----------
-// 1. Your line (their best sentence, word for word). 2. What I noticed (the strongest read, rated here).
+// 1. Your line (their best sentence, word for word). 1b. The part you didn't know was valuable (rated). 2. What I noticed (the strongest read, rated here).
 // 3. Where you stand (the usual way vs theirs). Any beat with nothing real is left out; with none at all → straight to the card.
 // Only on a fresh draft: never on another take or a tip that grew into a list. Skip to card is always there.
 function makeBeats(kd, r) {
@@ -609,6 +622,9 @@ function makeBeats(kd, r) {
   const line = String(kd.line || '').trim().replace(/^["“'‘]+|["”'’]+$/g, '').trim();
   const same = (a, c) => a.toLowerCase().replace(/[^a-z0-9]/g, '') === String(c || '').toLowerCase().replace(/[^a-z0-9]/g, '');
   if (line && line.length <= 160 && !same(line, kd.idea)) b.push({ kind: 'line', text: line });
+  const hd = kd.hidden && typeof kd.hidden === 'object' ? kd.hidden : {};
+  const htext = String(hd.text || '').trim();
+  if (htext && htext.length <= 240 && !same(htext, line)) b.push({ kind: 'hidden', text: htext, evidence: cleanEv(hd.evidence) });
   let i = r.reads.findIndex(x => r.noticed && same(x.text, r.noticed));
   if (i < 0) i = r.reads.findIndex(x => x.kind !== 'tension');
   if (i < 0 && r.reads.length) i = 0;
@@ -622,6 +638,10 @@ function renderBeat() {
   const b = rv.beats[rv.beat], last = rv.beat === rv.beats.length - 1;
   const r = b.kind === 'read' ? rv.reads[b.i] : null;
   const body = b.kind === 'line' ? `<span class="label">Your line</span><p class="bt-big">“${esc(b.text)}”</p><p class="bt-sub">You said this. It's the line people will remember.</p>`
+    : b.kind === 'hidden' ? `<span class="label">The part you didn't know was valuable</span><p class="bt-mid">${esc(b.text)}</p>
+       ${b.evidence ? `<small class="rv-ev">From what you said: “${esc(b.evidence)}”</small>` : ''}
+       ${rv.hidR ? `<small class="rv-done">${rv.hidR === 'spot' ? (rv.k.sections.some(x => x.items.some(i => i.standout)) ? "It's highlighted on your keycard." : 'Glad that landed.') : (b.hadHi ? "Got it. I've taken the highlight off." : 'Got it.')}</small>`
+         : `<div class="rv-rate bt-rate2"><button type="button" data-rvhid="spot">Spot on</button><button type="button" data-rvhid="not">Not really</button></div>`}`
     : b.kind === 'read' ? (r ? `<span class="label">What I noticed</span>${readHtml(r, b.i, true)}` : '')
     : `<span class="label">Where you stand</span>
        <div class="bt-way"><small>The usual way</small><p>${esc(b.usual)}</p></div>
@@ -656,6 +676,15 @@ async function revealClick(t) {
            q: "Love it. What are 3 or 4 more places like this you'd send a friend to, and what makes each one worth it?" };
     rv = null; try { sessionStorage.setItem(IV, JSON.stringify(iv)); } catch (e) {}
     window.scrollTo(0, 0); return renderIv();
+  }
+  if (t.dataset.rvhid !== undefined) {   // the highlight: confirmed stays, "not really" takes it off the card
+    if (rv.hidR) return;
+    const hb = (rv.beats || []).find(x => x.kind === 'hidden'); if (hb) hb.hadHi = rv.k.sections.some(x => x.items.some(i => i.standout));
+    rv.hidR = t.dataset.rvhid === 'spot' ? 'spot' : 'not';
+    if (rv.hidR === 'not') rv.k.sections.forEach(x => x.items.forEach(i => { delete i.standout; }));
+    if (made) made.hidden = rv.hidR;
+    try { sessionStorage.setItem(IV, JSON.stringify({ reveal: rv })); } catch (e) {}
+    return renderReveal();
   }
   if (t.dataset.rvbeat !== undefined) {
     const n = rv.beats ? rv.beats.length : 0, a = t.dataset.rvbeat;
