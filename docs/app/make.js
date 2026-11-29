@@ -275,7 +275,7 @@ function payload() {
     visibility: k.visibility, copiedFrom: k.copiedFrom || null, edited: !!(k.edited || (k.copiedFrom && dirty) || !k.copiedFrom),
   };
   if (!docId && made) data.made = { how: made.how, secs: Math.round((Date.now() - made.t0) / 1000), ...(made.takes > 1 ? { takes: made.takes } : {}), ...(made.tweaked ? { tweaked: true } : {}), ...(made.reads ? { reads: { shown: made.reads.shown, spot: made.reads.spot, notquite: made.reads.notquite, wrong: made.reads.wrong },
-                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}), ...(made.beats ? { beats: made.beats } : {}) };
+                     readsLog: made.reads.log || [] } : {}), ...(made.mode ? { mode: made.mode } : {}), ...(made.beats ? { beats: made.beats } : {}), ...(made.guesses ? { guesses: made.guesses } : {}) };
   return data;
 }
 // "Ask for one" from an empty Discover search: register the ask (signing in first if needed), don't just open Make.
@@ -524,7 +524,8 @@ async function ivDraft(again) {
     rv.beats = again || grown ? null : makeBeats(kd, rv); rv.beat = 0; rv.beatMax = 0;
     rv.reads.filter(r => r.r === 'spot' && r.kind !== 'tension').forEach(r => addPrinciple(r));
     starTop3(rv.k, base.turns);
-    k = rv.k; made = { how: 'interview', t0: rv.t0, takes: take, ...(rv.mode ? { mode: rv.mode } : {}) };
+    k = rv.k; made = { how: 'interview', t0: rv.t0, takes: take, ...(rv.mode ? { mode: rv.mode } : {}), ...(!again && !grown && !rv.beats ? { beats: { n: 0 } } : {}),
+             guesses: (base.turns || []).filter(t => /^\s*my guess/i.test(t.q || '')).length };
     if (rv.reads.some(r => r.r)) made.reads = { shown: rv.reads.length, spot: rv.reads.filter(x => x.r === 'spot').length, notquite: rv.reads.filter(x => x.r === 'notquite').length, wrong: rv.reads.filter(x => x.r === 'wrong').length , log: rv.reads.map(r => ({ kind: r.kind, text: r.text, evidence: r.evidence, r: r.r })) };
     iv = null;
     try { sessionStorage.setItem(IV, JSON.stringify({ reveal: rv })); } catch (e) {}
@@ -601,7 +602,7 @@ function readHtml(r, i, big) {
 
 // ---------- the beats: a few short moments before the keycard ----------
 // 1. Your line (their best sentence, word for word). 2. What I noticed (the strongest read, rated here).
-// 3. Where you stand (the usual way vs theirs). Any beat with nothing real is left out; fewer than 2 → straight to the card.
+// 3. Where you stand (the usual way vs theirs). Any beat with nothing real is left out; with none at all → straight to the card.
 // Only on a fresh draft: never on another take or a tip that grew into a list. Skip to card is always there.
 function makeBeats(kd, r) {
   const b = [];
@@ -615,7 +616,7 @@ function makeBeats(kd, r) {
   const st = kd.stand && typeof kd.stand === 'object' ? kd.stand : {};
   const usual = String(st.usual || '').trim(), yours = String(st.yours || '').trim();
   if (usual && yours && !same(usual, yours)) b.push({ kind: 'stand', usual, yours });
-  return b.length >= 2 ? b : null;
+  return b.length ? b : null;
 }
 function renderBeat() {
   const b = rv.beats[rv.beat], last = rv.beat === rv.beats.length - 1;
