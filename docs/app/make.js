@@ -2,6 +2,8 @@
 import { cardFace, onUser, signIn, signInSheet, noteStart, searchKeycards, saveAsk, loadKeycard, saveKeycard, deleteKeycard, keycardUrl, esc, toast, ROOT, live, SUBJECTS, catOf, aiUrl, askAI, itemRow, myName, SHAPE_LABEL, fold, isRules, rulesCard, sectionTabs, isTip, tipBlock, factsRow } from './app.js';
 
 const box = document.getElementById('ed');
+// Keep "Change details" open across re-renders (picking a title or who can see it redraws the reveal).
+box.addEventListener('toggle', e => { if (rv && e.target.classList && e.target.classList.contains('rv-details')) rv.detOpen = e.target.open; }, true);
 const params = new URLSearchParams(location.search);
 const docId = params.get('id');
 
@@ -576,16 +578,15 @@ function renderReveal() {
     <div class="rv-ready"><span class="rv-spark">✦</span> Your keycard is ready${rv.take > 1 ? ` <small>· take ${rv.take}</small>` : ''}</div>
     ${cardFace(k, { by: owner ? first : 'you', build: !rv.built })}
     <div class="rv-actions">
+      <button class="kc-btn kc-btn-main" type="button" data-rvsave>Save it</button>
+      <div class="rv-two"><button class="kc-btn" type="button" data-rvtweak>Tweak it</button>
+      <button class="kc-btn" type="button" data-rvagain>Try another take</button></div>
+    </div>
+    <details class="rv-details"${rv.detOpen ? ' open' : ''}><summary>Change details <small>${esc({ public: 'Everyone', unlisted: 'Link only', private: 'Just me' }[k.visibility] || '')} · title · subject</small></summary>
       <div class="rv-vis" role="radiogroup" aria-label="Who can see it"><span class="label">Who can see it</span>
         ${[['public', 'Everyone', 'on Discover'], ['unlisted', 'Link only', 'people you send it to'], ['private', 'Just me', '']].map(([v, l, h]) =>
           `<button type="button" role="radio" aria-checked="${k.visibility === v}" class="rv-v${k.visibility === v ? ' on' : ''}" data-rvvis="${v}"><b>${l}</b>${h ? `<small>${h}</small>` : ''}</button>`).join('')}</div>
-      <button class="kc-btn kc-btn-main" type="button" data-rvsave>Looks good: save it</button>
-      <div class="rv-two"><button class="kc-btn" type="button" data-rvtweak>Tweak it</button>
-      <button class="kc-btn" type="button" data-rvagain>Try another take</button></div>
-      <p class="kc-fine">Everything on it came from your answers. Another take changes the shape and titles, never your picks or reasons.</p>
-    </div>
-    ${rv.anticipation ? `<div class="rv-antic"><span class="label">Here's what I think you're making</span><p>${esc(rv.anticipation)}</p></div>` : ''}
-    ${(rv.reads || []).length ? `<div class="rv-reads"><span class="label">What I noticed about how you choose</span>
+    ${(rv.reads || []).length && !(rv.beats && rv.reads.every(r => r.r)) ? `<div class="rv-reads"><span class="label">What I noticed about how you choose</span>
       ${rv.reads.map((r, i) => readHtml(r, i)).join('')}
       <p class="kc-fine">Everything on the keycard is what you said. ${rv.reads.length === 1 ? 'This is my read' : 'These are my reads'} on it: tell me if I've got you right.</p></div>`
     : rv.noticed ? `<div class="rv-noticed"><span class="label">What I noticed</span><p>${esc(rv.noticed)}</p></div>` : ''}
@@ -593,6 +594,7 @@ function renderReveal() {
       ${rv.titles.map((t, i) => `<button type="button" class="rv-t${t === k.title ? ' on' : ''}" data-rvtitle="${i}">${esc(t)}</button>`).join('')}</div>` : ''}
     <div class="rv-share"><span class="label">When you share it</span>
       <div class="rv-wa"><b>${esc(k.title)}</b><span>${esc(label)} by ${esc(first)} · ${n} ${TYPE_WORD[k.shape] || 'things'} · Keycard</span></div></div>
+    </details>
     ${isTip(k) && (k.shape || 'picks') === 'picks' ? `<section class="rv-grow"><b>Make this the first of your go-to spots?</b>
       <p>One tip is nice. A list people can come back to, and follow as you add to it, is better. Two quick questions.</p>
       <button type="button" class="kc-btn" data-rvgrow>Grow it into a list</button></section>` : ''}
