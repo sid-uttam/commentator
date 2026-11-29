@@ -1,86 +1,65 @@
 {
- "headline": "Gameweek 12 is close, and this channel's creators are split on Kinsky, Raya and Mbeumo, so keep your 15-minute decision simple.",
+ "headline": "Most of this material is about Gameweek 12 and 13 transfers, and most of it comes from one creator with paid sponsor links, so keep decisions simple.",
  "points": [
   {
-   "text": "Several videos from this channel discuss Kinsky as a possible buy for Gameweek 12.",
+   "text": "One creator's videos discuss transfers for Gameweek 12 and 13, including buying Kinsky and selling Mbeumo. Treat these as one person's ideas, not settled advice.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
+     "date": "2026-11-29T19:18:50Z"
+    }
+   ]
+  },
+  {
+   "text": "Several videos mention a Raya update and a João Pedro update. The material does not give the details of either update.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
      "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T16:26:13Z"
+     "date": "2026-11-27T18:35:47Z"
     }
    ]
   },
   {
-   "text": "Raya is in the news again. Videos mention an update, but the material does not say what it is.",
+   "text": "Every video carries a paid sponsor tag for a fantasy football hub. Keep that in mind when weighing the advice.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T16:26:13Z"
+     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
+     "date": "2026-11-29T19:18:50Z"
     }
    ]
   },
   {
-   "text": "One creator suggests selling Mbeumo. This is a single personal view, so weigh it against your own team.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=oDwxxMxSndc",
-     "date": "2026-11-27T08:50:07Z"
-    }
-   ]
-  },
-  {
-   "text": "One creator says it is time to buy a goalkeeper and shares a team for Gameweek 12.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=k177AGbv_6Y",
-     "date": "2026-11-26T08:49:22Z"
-    }
-   ]
-  },
-  {
-   "text": "A 15-minute routine: check team news, pick one safe transfer or none, then choose your captain by gut.",
+   "text": "A 15-minute weekly routine could be: check one trusted news source, pick one safe transfer or none, then trust your gut.",
    "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T16:26:13Z"
+     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
+     "date": "2026-11-29T19:18:50Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "One creator says to buy Kinsky, while another frames him as a question mark. Both are one creator's view.",
+   "text": "One creator suggests buying Wirtz before a price rise, while another suggests buying a goalkeeper. Their picks are not the same.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T16:26:13Z"
-    }
-   ]
-  },
-  {
-   "text": "The Gameweek 12 captain view leans against Haaland, which another video does not mention.",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=RfI__JX5BRE",
-     "date": "2026-11-25T09:06:55Z"
+     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
+     "date": "2026-11-29T19:18:50Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-11-27T18:09:40Z",
+ "updated": "2026-11-29T20:59:06Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
