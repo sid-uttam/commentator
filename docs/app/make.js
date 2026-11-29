@@ -113,6 +113,7 @@ function render() {
       <input class="ed-title" data-p="title" value="${esc(k.title)}" placeholder="Name it" maxlength="80" aria-label="Name">
       <input data-p="tagline" value="${esc(k.tagline)}" placeholder="${k.copiedFrom ? 'What makes your version yours?' : 'In one line: what should someone get out of it?'}" maxlength="160" aria-label="One line">
       <input data-p="idea" value="${esc(k.idea || '')}" placeholder="The big idea, in one line (shown large at the top)" maxlength="140" aria-label="Big idea">
+      <input data-p="try" value="${esc(k.try || '')}" placeholder="Try this: one thing a friend could do next time (optional)" maxlength="160" aria-label="Try this">
       ${(k.sections || []).map((s, i) => listBox(s.title, s.items, `sections.${i}.items`, '', `sections.${i}.title`)).join('')}
       ${showSources ? listBox('Sources I follow', k.sources, 'sources', 'Paste links to YouTube channels, websites or podcasts (Apple or Spotify) and you get a short AI update from them every few hours. Say why each one is good. X, Instagram and Reddit links can go here too, but they can\'t feed updates.') : ''}
       <div class="ed-row">
@@ -266,7 +267,7 @@ function payload() {
   const keep = it => (it.name || '').trim() || (it.url || '').trim() || (it.copy || '').trim();
   const tidy = it => ({ name: (it.name || '').trim(), why: (it.why || '').trim(), url: (it.url || '').trim(), ...(it.type ? { type: it.type } : {}), ...(it.copy ? { copy: it.copy.trim() } : {}), ...(it.star ? { star: true } : {}), ...(it.from ? { from: true } : {}) });
   const data = {
-    title: k.title.trim(), tagline: k.tagline.trim(), idea: (k.idea || '').trim(), subject: k.subject || '',
+    title: k.title.trim(), tagline: k.tagline.trim(), idea: (k.idea || '').trim(), try: (k.try || '').trim(), subject: k.subject || '',
     format: k.format || '', facts: (k.facts || []).map(f => String(f).trim()).filter(Boolean).slice(0, 3),
     sections: k.sections.map(s => ({ title: s.title.trim() || 'Picks', items: s.items.filter(keep).map(tidy), ...(s.principles || s.kind === 'principles' ? { kind: 'principles' } : {}) })).filter(s => s.items.length),
     sources: k.sources.filter(keep).map(tidy), instruction: k.instruction.trim(),
@@ -413,7 +414,7 @@ function renderIv(state, err) {
              <button class="kc-btn kc-btn-quiet" type="button" data-ivskip>Ask me something else</button>
            </div>`}
       ${err ? `<div class="kc-banner">${esc(err)} <button class="kc-btn kc-btn-quiet" type="button" data-ivretry>Try again</button></div>` : ''}
-      <p class="kc-fine">${state ? '' : `Question ${n + 1} of about 5. `}You'll see and edit everything before it's saved.
+      <p class="kc-fine">${state ? '' : n + 1 >= ivMax() ? 'Last question. ' : `Question ${n + 1} of ${ivMax()}. `}You'll see and edit everything before it's saved.
         <a href="#" data-ivquit style="color:var(--faint)">Stop</a></p>
     </section>`;
   const a = document.getElementById('iv-a'); if (a) a.focus();
@@ -421,7 +422,10 @@ function renderIv(state, err) {
 
 // Two questions are "the same" if they're nearly word for word, so the interview never asks one twice.
 const qKey = q => String(q || '').toLowerCase().replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
+const IV_MAX = 5;   // the interview is at most 5 questions (a tip growing into a list gets 2 more)
+const ivMax = () => IV_MAX + (iv && iv.grow ? 2 : 0);
 async function ivAsk() {
+  if (iv.turns.length >= ivMax()) return ivDraft();
   const last = iv.turns[iv.turns.length - 1];
   // They've just answered "anything else?" with enough said already: that's the end, go to the reveal.
   if (last && iv.turns.length >= 3 && /\banything else\b/i.test(last.q)) return ivDraft();
@@ -477,6 +481,7 @@ function kFromDraft(kd) {
                sources: (kd.sources || []).map(item), instruction: kd.instruction || STARTERS[shape].k.instruction };
   if (!nk.sections.length && !nk.sources.length) nk.sections = [{ title: 'My picks', items: [blankItem()] }];
   nk.idea = String(kd.idea || '').trim().replace(/^["“”]+|["“”]+$/g, '');
+  nk.try = String(kd.try || '').trim().replace(/^["“”]+|["“”]+$/g, '').slice(0, 160);
   nk.format = ['tip', 'list', 'playbook', 'story'].includes(kd.format) ? kd.format : '';
   nk.facts = (Array.isArray(kd.facts) ? kd.facts : []).map(f => String(f).trim()).filter(Boolean).slice(0, 3);
   const pr = (Array.isArray(kd.principles) ? kd.principles : []).filter(x => x && x.name).slice(0, 4).map(item);
@@ -557,6 +562,7 @@ function renderReveal() {
       <div class="rv-by">by ${owner ? esc(first) : 'you'}</div>
       ${k.idea ? `<p class="kc-idea">${esc(k.idea)}</p>` : k.tagline ? `<p class="kc-body">${esc(k.tagline)}</p>` : ''}
       ${!isTip(k) ? factsRow(k) : ''}
+      ${k.try ? `<div class="kc-try"><span class="label">Try this</span><p>${esc(k.try)}</p></div>` : ''}
       ${(() => { const top = k.sections.flatMap(x => x.items.filter(i => i.star)).slice(0, 3);
         return top.length ? `<div class="rv-sec kc-start-in"><div class="label">Start here: ${esc(first)}'s top ${top.length}</div>${top.map(it => itemRow(it)).join('')}</div>` : ''; })()}
       ${isTip(k) ? tipBlock(k) : k.sections.filter(isRules).map(sec => rulesCard(sec)).join('') + sectionTabs(k.sections.filter(sec => !isRules(sec)), it => itemRow(it))}

@@ -300,6 +300,10 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .rv-v b{font:600 14px/1.2 Inter,system-ui,sans-serif}.rv-v small{font-size:11px;line-height:1.3;color:var(--faint)}
 .rv-v.on{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}
 .rv-more{display:flex;flex-direction:column;gap:8px}
+/* "Try this": the one thing a reader can do next time */
+.kc-try{background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.kc-try .label{color:var(--accent)}
+.kc-try p{margin:0;font:600 16px/1.45 Inter,system-ui,sans-serif;color:var(--accent-ink)}
 /* The beats: a few short moments before the keycard */
 .bt{display:flex;flex-direction:column;gap:18px;min-height:calc(100vh - 160px)}
 .bt-bars{display:flex;gap:6px}

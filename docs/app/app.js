@@ -166,7 +166,7 @@ export async function copyKeycard(id) {
     owner: me.uid, ownerName: myName(), ownerPhoto: me.photoURL || '',
     title: `${myName().split(' ')[0]}'s ${(src.title || '').replace(/\s+by\s+[^]+$/i, '').trim() || src.title}`, tagline: '', subject: catOf(src.subject || ''),
     sections: clean(src.sections), sources: (src.sources || []).map(s => ({ name: s.name || '', why: s.why || '', url: s.url || '', from: true })),
-    shape: src.shape || '', tested: src.tested || '', idea: src.idea || '',
+    shape: src.shape || '', tested: src.tested || '', idea: src.idea || '', try: src.try || '',
     instruction: src.instruction || '', visibility: 'unlisted', edited: false,
     copiedFrom: { id, title: src.title, by, hash: kcHash(src), live: src.copiedFrom && src.copiedFrom.live || (id.startsWith('site:') ? id : null) },
     created: f.F.serverTimestamp(), updated: f.F.serverTimestamp(),

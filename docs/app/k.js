@@ -81,6 +81,7 @@ async function show() {
     </section>
     ${k.idea ? `<p class="kc-idea">${esc(k.idea)}</p>` : ''}
     ${!tip ? factsRow(k) : ''}
+    ${k.try ? `<div class="kc-try"><span class="label">Try this</span><p>${esc(k.try)}</p></div>` : ''}
     ${k.tagline && !k.idea ? `<p class="kc-body" style="margin-top:-6px">${esc(k.tagline)}</p>` : ''}
     <div class="kc-actions" id="acts"></div>
     ${tabbed || tip ? '' : '<div id="ask"></div>'}
