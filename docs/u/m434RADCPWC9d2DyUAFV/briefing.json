@@ -1,30 +1,19 @@
 {
- "headline": "Most of this material is about Gameweek 12 and 13 transfers, and most of it comes from one creator with paid sponsor links, so keep decisions simple.",
+ "headline": "A creator's weekly FPL videos point to a Gameweek 13 team, with buy and sell talk on Wirtz, Kinsky and Mbeumo.",
  "points": [
   {
-   "text": "One creator's videos discuss transfers for Gameweek 12 and 13, including buying Kinsky and selling Mbeumo. Treat these as one person's ideas, not settled advice.",
+   "text": "One creator, Let's Talk FPL, posts weekly videos with a Gameweek 13 team and transfer picks. Treat these as one person's view.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
-     "date": "2026-11-29T19:18:50Z"
+     "url": "https://www.youtube.com/watch?v=nEt7eIPiI24",
+     "date": "2026-11-30T08:47:24Z"
     }
    ]
   },
   {
-   "text": "Several videos mention a Raya update and a João Pedro update. The material does not give the details of either update.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T18:35:47Z"
-    }
-   ]
-  },
-  {
-   "text": "Every video carries a paid sponsor tag for a fantasy football hub. Keep that in mind when weighing the advice.",
+   "text": "The same creator talks about players people are buying or selling before Gameweek 13, including Wirtz, ahead of a possible price rise.",
    "label": "reported",
    "sources": [
     {
@@ -35,31 +24,42 @@
    ]
   },
   {
-   "text": "A 15-minute weekly routine could be: check one trusted news source, pick one safe transfer or none, then trust your gut.",
-   "label": "ai interpretation",
+   "text": "For Gameweek 12, the creator discussed Kinsky as a buy, Mbeumo as a sell, and a João Pedro update.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
-     "date": "2026-11-29T19:18:50Z"
+     "url": "https://www.youtube.com/watch?v=oDwxxMxSndc",
+     "date": "2026-11-27T08:50:07Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator's videos are paid ads for Fantasy Football Hub, with a 50% discount offered.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=nEt7eIPiI24",
+     "date": "2026-11-30T08:47:24Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "One creator suggests buying Wirtz before a price rise, while another suggests buying a goalkeeper. Their picks are not the same.",
+   "text": "Gameweek 12 videos flag a goalkeeper buy and a Kinsky buy, while the Gameweek 13 view focuses on Wirtz. The creator's advice shifts from week to week.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
-     "date": "2026-11-29T19:18:50Z"
+     "url": "https://www.youtube.com/watch?v=oDwxxMxSndc",
+     "date": "2026-11-27T08:50:07Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-11-29T20:59:06Z",
+ "updated": "2026-11-30T09:03:31Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
