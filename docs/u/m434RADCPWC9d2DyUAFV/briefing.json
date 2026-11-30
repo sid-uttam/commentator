@@ -1,20 +1,20 @@
 {
- "headline": "A creator's weekly FPL videos point to a Gameweek 13 team, with buy and sell talk on Wirtz, Kinsky and Mbeumo.",
+ "headline": "A single Let's Talk FPL creator dominates this material, pushing transfers, price-rise buys and a paid tool deal ahead of Gameweek 13.",
  "points": [
   {
-   "text": "One creator, Let's Talk FPL, posts weekly videos with a Gameweek 13 team and transfer picks. Treat these as one person's view.",
-   "label": "opinion",
+   "text": "All eight items come from one channel, Let's Talk FPL. Every video mentions a paid Fantasy Football Hub deal marked as an ad.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=nEt7eIPiI24",
-     "date": "2026-11-30T08:47:24Z"
+     "url": "https://www.youtube.com/watch?v=cPSYDS9q4Gc",
+     "date": "2026-11-30T11:31:11Z"
     }
    ]
   },
   {
-   "text": "The same creator talks about players people are buying or selling before Gameweek 13, including Wirtz, ahead of a possible price rise.",
-   "label": "reported",
+   "text": "The channel's Gameweek 13 videos discuss Wirtz buying before a price rise. The creator says this is one of the popular moves people are considering.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -24,18 +24,29 @@
    ]
   },
   {
-   "text": "For Gameweek 12, the creator discussed Kinsky as a buy, Mbeumo as a sell, and a João Pedro update.",
+   "text": "The channel says Kinsky is a buy and Mbeumo a sell. These are its own views, not confirmed team news.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=oDwxxMxSndc",
-     "date": "2026-11-27T08:50:07Z"
+     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
+     "date": "2026-11-27T18:35:47Z"
     }
    ]
   },
   {
-   "text": "The creator's videos are paid ads for Fantasy Football Hub, with a 50% discount offered.",
+   "text": "For a 15-minute weekly window, you could skip price-rise chasing. Make one safe transfer, then set your captain and team.",
+   "label": "ai interpretation",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=cPSYDS9q4Gc",
+     "date": "2026-11-30T11:31:11Z"
+    }
+   ]
+  },
+  {
+   "text": "The channel's team has a 588th rank last season and best ranks of 588, 1294, 4935 and 8492.",
    "label": "reported",
    "sources": [
     {
@@ -48,18 +59,18 @@
  ],
  "differences": [
   {
-   "text": "Gameweek 12 videos flag a goalkeeper buy and a Kinsky buy, while the Gameweek 13 view focuses on Wirtz. The creator's advice shifts from week to week.",
+   "text": "The Gameweek 12 videos say to buy a goalkeeper, while the Gameweek 13 videos focus on Wirtz and price rises. The advice changes week to week.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=oDwxxMxSndc",
-     "date": "2026-11-27T08:50:07Z"
+     "url": "https://www.youtube.com/watch?v=k177AGbv_6Y",
+     "date": "2026-11-26T08:49:22Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-11-30T09:03:31Z",
+ "updated": "2026-11-30T15:28:37Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
