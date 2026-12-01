@@ -1,20 +1,20 @@
 {
- "headline": "Keep your FPL routine short: pick a simple team for Gameweek 13 and make one or two calm changes before the deadline.",
+ "headline": "Gameweek 13 is the focus: creators are discussing transfers, team picks and price changes, but most of the material is one creator's opinions.",
  "points": [
   {
-   "text": "One creator shares a Gameweek 13 team selection and transfer tips. The videos are sponsored, so check any tool offer yourself.",
-   "label": "reported",
+   "text": "One creator's channel posts several videos on Gameweek 13 transfers and team picks. Each is shared as personal advice, not as official news.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=YHiSoibDF18",
-     "date": "2026-11-30T16:19:56Z"
+     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
+     "date": "2026-12-01T09:06:00Z"
     }
    ]
   },
   {
-   "text": "The same creator discusses popular buys and sells ahead of Gameweek 13, including a possible Wirtz price rise. Price changes are not confirmed in the material.",
-   "label": "opinion",
+   "text": "The same creator suggests buying Wirtz before a price rise. A price rise is mentioned, but no date or confirmed price is given.",
+   "label": "rumour",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -24,19 +24,8 @@
    ]
   },
   {
-   "text": "A creator suggests a goalkeeper purchase and shows a Gameweek 12 team. Use this as one view, not a rule.",
+   "text": "The creator discusses Kinsky as a buy and Mbeumo as a sell. These are opinions from earlier in the season, not facts.",
    "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=k177AGbv_6Y",
-     "date": "2026-11-26T08:49:22Z"
-    }
-   ]
-  },
-  {
-   "text": "Some viewers ask about buying Kinsky and selling Mbeumo, and about Raya and João Pedro news. Team news is not confirmed here.",
-   "label": "rumour",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -44,22 +33,44 @@
      "date": "2026-11-27T18:35:47Z"
     }
    ]
+  },
+  {
+   "text": "The creator says the team's last season rank was 588th. Their best five ranks are 588, 1294, 4935, 8492. These are their own results.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=nEt7eIPiI24",
+     "date": "2026-11-30T08:47:24Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator sells FPL tools through paid links. Each video carries an ad disclosure, so treat the tool links as sponsored.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
+     "date": "2026-12-01T09:06:00Z"
+    }
+   ]
   }
  ],
  "differences": [
   {
-   "text": "Creators give different advice on whether to buy Kinsky, sell Mbeumo, or act on the Wirtz price rise. A safer approach is to skip moves that rely only on these takes.",
+   "text": "Some videos say to make an early transfer and others suggest waiting. The creator's advice changes across the videos.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
-     "date": "2026-11-29T19:18:50Z"
+     "url": "https://www.youtube.com/watch?v=_nYB3vuIdWE",
+     "date": "2026-12-01T09:02:45Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-11-30T21:28:57Z",
+ "updated": "2026-12-01T10:27:52Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
