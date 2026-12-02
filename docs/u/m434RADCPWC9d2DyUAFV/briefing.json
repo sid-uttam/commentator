@@ -1,19 +1,30 @@
 {
- "headline": "Gameweek 13 is the focus: creators are discussing transfers, team picks and price changes, but most of the material is one creator's opinions.",
+ "headline": "This week's material is mostly video promos for a fantasy football tool and a Free Hit team, with no clear safe, gut-final routine to follow.",
  "points": [
   {
-   "text": "One creator's channel posts several videos on Gameweek 13 transfers and team picks. Each is shared as personal advice, not as official news.",
+   "text": "Most of the recent items are from one YouTube channel, Let's Talk FPL. Treat its views as one creator's opinion, not a group view.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
-     "date": "2026-12-01T09:06:00Z"
+     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
+     "date": "2026-12-02T08:32:51Z"
     }
    ]
   },
   {
-   "text": "The same creator suggests buying Wirtz before a price rise. A price rise is mentioned, but no date or confirmed price is given.",
+   "text": "Several videos are promoted with paid discount links for Fantasy Football Hub. These are ads, so weigh the advice with that in mind.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
+     "date": "2026-12-02T08:32:51Z"
+    }
+   ]
+  },
+  {
+   "text": "The channel discusses a Wirtz price rise and whether to buy him before it happens. The video only frames this as a question.",
    "label": "rumour",
    "sources": [
     {
@@ -24,8 +35,8 @@
    ]
   },
   {
-   "text": "The creator discusses Kinsky as a buy and Mbeumo as a sell. These are opinions from earlier in the season, not facts.",
-   "label": "opinion",
+   "text": "A Raya 'update' and a Kinsky buy are discussed, with no details given in the material. Do not act on these without checking team news.",
+   "label": "rumour",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -35,31 +46,20 @@
    ]
   },
   {
-   "text": "The creator says the team's last season rank was 588th. Their best five ranks are 588, 1294, 4935, 8492. These are their own results.",
-   "label": "reported",
+   "text": "One creator shows a Free Hit team for Gameweek 14. A Free Hit is a one-week chip, so it is not a routine weekly move.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=nEt7eIPiI24",
-     "date": "2026-11-30T08:47:24Z"
-    }
-   ]
-  },
-  {
-   "text": "The creator sells FPL tools through paid links. Each video carries an ad disclosure, so treat the tool links as sponsored.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
-     "date": "2026-12-01T09:06:00Z"
+     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
+     "date": "2026-12-02T08:32:51Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Some videos say to make an early transfer and others suggest waiting. The creator's advice changes across the videos.",
+   "text": "The Gameweek 13 videos say 'transfer made' and 'more incoming', which suggests the creator is making many changes. A quick 15-minute routine would make fewer changes.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -70,7 +70,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-01T10:27:52Z",
+ "updated": "2026-12-02T11:14:53Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
