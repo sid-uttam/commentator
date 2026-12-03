@@ -1,8 +1,19 @@
 {
- "headline": "This week's FPL talk is mostly about Gameweek 14 transfers and Free Hit, so keep your 15-minute window simple and skip the rush.",
+ "headline": "Keep your FPL weekly check short: one transfer decision in about 15 minutes, with a safe, simple choice.",
  "points": [
   {
-   "text": "Many creators are pushing transfer ideas for Gameweek 14, such as selling Palmer and buying in ahead of the deadline.",
+   "text": "Several videos from one creator focus on transfers ahead of Gameweek 14. They include tips on which players to buy or sell.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
+     "date": "2026-12-03T17:58:31Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator suggests selling Palmer now and says a Free Hit is active. These are one creator's views, not a rule for everyone.",
    "label": "opinion",
    "sources": [
     {
@@ -13,7 +24,18 @@
    ]
   },
   {
-   "text": "One creator is sharing a Free Hit team for Gameweek 14 and says last season's rank was 588th.",
+   "text": "Many creators make early transfers before deadlines. One creator posted about making a transfer and planning two more.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=_nYB3vuIdWE",
+     "date": "2026-12-01T09:02:45Z"
+    }
+   ]
+  },
+  {
+   "text": "Free Hit team videos for Gameweek 14 and 13 show one creator's own full-team picks. Copying them is not required to play well.",
    "label": "opinion",
    "sources": [
     {
@@ -24,53 +46,41 @@
    ]
   },
   {
-   "text": "One creator suggests buying Wirtz before a price rise, which is a claim about future price moves.",
-   "label": "rumour",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=UJnT1yfze-k",
-     "date": "2026-11-29T19:18:50Z"
-    }
-   ]
-  },
-  {
-   "text": "Several videos are sponsored by Fantasy Football Hub, so treat their tips as ads, not neutral advice.",
+   "text": "Fantasy Football Hub is promoted as a paid tool in several videos, marked as an ad. Check whether it fits your budget and time before you sign up.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
-     "date": "2026-12-03T09:16:17Z"
-    }
-   ]
-  },
-  {
-   "text": "A simple weekly routine: pick one or two changes, then stop. Avoid chasing every early transfer.",
-   "label": "ai interpretation",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
-     "date": "2026-12-01T18:42:01Z"
+     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
+     "date": "2026-12-03T17:58:31Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Gameweek 14 videos say to sell Palmer and make a Free Hit move, while Gameweek 13 videos mostly talk about making a few early transfers and a team selection.",
+   "text": "Some videos push a paid tool and a discount. Others focus on free team and transfer thoughts. The ad links are not independent advice.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
-     "date": "2026-12-03T09:16:17Z"
+     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
+     "date": "2026-12-03T17:58:31Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator's own past rank (588th last season) is shown beside a best-five-rank list. This is one player's record, not a guide to what works.",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
+     "date": "2026-12-02T08:32:51Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-03T11:08:05Z",
+ "updated": "2026-12-03T18:04:57Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
