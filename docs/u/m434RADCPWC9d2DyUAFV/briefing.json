@@ -1,8 +1,19 @@
 {
- "headline": "This week's material is mostly video promos for a fantasy football tool and a Free Hit team, with no clear safe, gut-final routine to follow.",
+ "headline": "This week's FPL talk is mostly about Gameweek 14 transfers and Free Hit, so keep your 15-minute window simple and skip the rush.",
  "points": [
   {
-   "text": "Most of the recent items are from one YouTube channel, Let's Talk FPL. Treat its views as one creator's opinion, not a group view.",
+   "text": "Many creators are pushing transfer ideas for Gameweek 14, such as selling Palmer and buying in ahead of the deadline.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
+     "date": "2026-12-03T09:16:17Z"
+    }
+   ]
+  },
+  {
+   "text": "One creator is sharing a Free Hit team for Gameweek 14 and says last season's rank was 588th.",
    "label": "opinion",
    "sources": [
     {
@@ -13,18 +24,7 @@
    ]
   },
   {
-   "text": "Several videos are promoted with paid discount links for Fantasy Football Hub. These are ads, so weigh the advice with that in mind.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
-     "date": "2026-12-02T08:32:51Z"
-    }
-   ]
-  },
-  {
-   "text": "The channel discusses a Wirtz price rise and whether to buy him before it happens. The video only frames this as a question.",
+   "text": "One creator suggests buying Wirtz before a price rise, which is a claim about future price moves.",
    "label": "rumour",
    "sources": [
     {
@@ -35,42 +35,42 @@
    ]
   },
   {
-   "text": "A Raya 'update' and a Kinsky buy are discussed, with no details given in the material. Do not act on these without checking team news.",
-   "label": "rumour",
+   "text": "Several videos are sponsored by Fantasy Football Hub, so treat their tips as ads, not neutral advice.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=kcp9hn471n4",
-     "date": "2026-11-27T18:35:47Z"
+     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
+     "date": "2026-12-03T09:16:17Z"
     }
    ]
   },
   {
-   "text": "One creator shows a Free Hit team for Gameweek 14. A Free Hit is a one-week chip, so it is not a routine weekly move.",
-   "label": "opinion",
+   "text": "A simple weekly routine: pick one or two changes, then stop. Avoid chasing every early transfer.",
+   "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
-     "date": "2026-12-02T08:32:51Z"
+     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
+     "date": "2026-12-01T18:42:01Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "The Gameweek 13 videos say 'transfer made' and 'more incoming', which suggests the creator is making many changes. A quick 15-minute routine would make fewer changes.",
+   "text": "Gameweek 14 videos say to sell Palmer and make a Free Hit move, while Gameweek 13 videos mostly talk about making a few early transfers and a team selection.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=_nYB3vuIdWE",
-     "date": "2026-12-01T09:02:45Z"
+     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
+     "date": "2026-12-03T09:16:17Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-02T11:14:53Z",
+ "updated": "2026-12-03T11:08:05Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
