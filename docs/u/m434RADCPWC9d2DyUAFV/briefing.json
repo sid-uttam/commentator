@@ -1,19 +1,30 @@
 {
- "headline": "Keep your FPL weekly check short: one transfer decision in about 15 minutes, with a safe, simple choice.",
+ "headline": "Gameweek 14 is the current focus, and most of this material is one creator's video channel promoting Free Hit and transfer picks.",
  "points": [
   {
-   "text": "Several videos from one creator focus on transfers ahead of Gameweek 14. They include tips on which players to buy or sell.",
+   "text": "One creator, Let's Talk FPL, posts many Gameweek 14 videos. Most of them are paid ads (marked #AD) for a fantasy football membership.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
-     "date": "2026-12-03T17:58:31Z"
+     "url": "https://www.youtube.com/watch?v=vtuWywqmq3w",
+     "date": "2026-12-04T08:35:49Z"
     }
    ]
   },
   {
-   "text": "The creator suggests selling Palmer now and says a Free Hit is active. These are one creator's views, not a rule for everyone.",
+   "text": "The creator says they are using a Free Hit chip for Gameweek 14. Free Hit lets you change your whole team for one week.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=vtuWywqmq3w",
+     "date": "2026-12-04T08:35:49Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator advises selling Cole Palmer now. This is one creator's view, so treat it as one opinion, not a rule.",
    "label": "opinion",
    "sources": [
     {
@@ -24,63 +35,42 @@
    ]
   },
   {
-   "text": "Many creators make early transfers before deadlines. One creator posted about making a transfer and planning two more.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=_nYB3vuIdWE",
-     "date": "2026-12-01T09:02:45Z"
-    }
-   ]
-  },
-  {
-   "text": "Free Hit team videos for Gameweek 14 and 13 show one creator's own full-team picks. Copying them is not required to play well.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
-     "date": "2026-12-02T08:32:51Z"
-    }
-   ]
-  },
-  {
-   "text": "Fantasy Football Hub is promoted as a paid tool in several videos, marked as an ad. Check whether it fits your budget and time before you sign up.",
-   "label": "reported",
+   "text": "For a 15-minute weekly routine, watch one short tip video, check your own team, and make your choice on gut feel.",
+   "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
      "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
      "date": "2026-12-03T17:58:31Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator says last season's rank was 588th. Their best recent ranks are listed as 588, 1294 and 4935.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=vtuWywqmq3w",
+     "date": "2026-12-04T08:35:49Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Some videos push a paid tool and a discount. Others focus on free team and transfer thoughts. The ad links are not independent advice.",
+   "text": "Most videos say their Free Hit or transfer picks are the right move. One says Palmer should be sold now, while others show other transfer ideas. The material does not show these views agreeing.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
-     "date": "2026-12-03T17:58:31Z"
-    }
-   ]
-  },
-  {
-   "text": "The creator's own past rank (588th last season) is shown beside a best-five-rank list. This is one player's record, not a guide to what works.",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=fsIcSeg1tC8",
-     "date": "2026-12-02T08:32:51Z"
+     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
+     "date": "2026-12-03T09:16:17Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-03T18:04:57Z",
+ "updated": "2026-12-04T09:06:03Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
