@@ -1,8 +1,19 @@
 {
- "headline": "Gameweek 14 is the current focus, and most of this material is one creator's video channel promoting Free Hit and transfer picks.",
+ "headline": "Gameweek 14 is close, and several creators are sharing their team picks and transfer tips, so keep your own 15-minute plan simple.",
  "points": [
   {
-   "text": "One creator, Let's Talk FPL, posts many Gameweek 14 videos. Most of them are paid ads (marked #AD) for a fantasy football membership.",
+   "text": "A Let's Talk FPL creator is sharing Gameweek 14 team selection, team news, and transfer tips. Each video is marked as a paid ad.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=165-_9PDqfY",
+     "date": "2026-12-04T17:49:11Z"
+    }
+   ]
+  },
+  {
+   "text": "The same creator has a Free Hit team for Gameweek 14 and says the Free Hit chip is active.",
    "label": "reported",
    "sources": [
     {
@@ -13,18 +24,7 @@
    ]
   },
   {
-   "text": "The creator says they are using a Free Hit chip for Gameweek 14. Free Hit lets you change your whole team for one week.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=vtuWywqmq3w",
-     "date": "2026-12-04T08:35:49Z"
-    }
-   ]
-  },
-  {
-   "text": "The creator advises selling Cole Palmer now. This is one creator's view, so treat it as one opinion, not a rule.",
+   "text": "The creator's videos say to sell Palmer now. This is one creator's personal view, not a fact.",
    "label": "opinion",
    "sources": [
     {
@@ -35,19 +35,31 @@
    ]
   },
   {
-   "text": "For a 15-minute weekly routine, watch one short tip video, check your own team, and make your choice on gut feel.",
-   "label": "ai interpretation",
+   "text": "The creator's videos say Isak and Jackson are start-or-bench questions for Gameweek 14. Check official team news before your deadline.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=HEGfGQJi9JE",
-     "date": "2026-12-03T17:58:31Z"
+     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
+     "date": "2026-12-04T15:31:47Z"
     }
    ]
   },
   {
-   "text": "The creator says last season's rank was 588th. Their best recent ranks are listed as 588, 1294 and 4935.",
+   "text": "The same creator says he made an early transfer for Gameweek 13 and was asking about another one before the deadline.",
    "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=8vWVFSptEj0",
+     "date": "2026-12-01T18:42:01Z"
+    }
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "text": "The creator's Gameweek 14 videos recommend a Free Hit team, while his transfer tip videos discuss normal transfers. The two approaches are not the same.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -57,20 +69,8 @@
    ]
   }
  ],
- "differences": [
-  {
-   "text": "Most videos say their Free Hit or transfer picks are the right move. One says Palmer should be sold now, while others show other transfer ideas. The material does not show these views agreeing.",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
-     "date": "2026-12-03T09:16:17Z"
-    }
-   ]
-  }
- ],
  "angles": [],
- "updated": "2026-12-04T09:06:03Z",
+ "updated": "2026-12-04T18:42:58Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
