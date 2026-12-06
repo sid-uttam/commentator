@@ -1,8 +1,19 @@
 {
- "headline": "Gameweek 14 is close, and this creator's channel is heavy on Free Hit and paid-tool promotion, so keep your 15-minute plan simple.",
+ "headline": "Gameweek 14 has already started, so this window is for planning Gameweek 15, not for last-minute Gameweek 14 moves.",
  "points": [
   {
-   "text": "Most of this channel's recent videos push a Free Hit team for Gameweek 14. Free Hit is a one-week chip, so check its rules before using it.",
+   "text": "Most of these videos are about Gameweek 14 and Free Hit teams. Gameweek 14 is over, so treat them as past reading.",
+   "label": "ai interpretation",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T14:48:33Z"
+    }
+   ]
+  },
+  {
+   "text": "The channel behind several videos says it has a Free Hit team and uses a Free Hit in Gameweek 14.",
    "label": "reported",
    "sources": [
     {
@@ -13,41 +24,30 @@
    ]
   },
   {
-   "text": "The creator presents a Free Hit team and a Gameweek 14 team selection. Both are one person's picks, not a safe default.",
+   "text": "One creator says they start a weekly routine by reviewing the latest Gameweek and then looking ahead to the next one.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=165-_9PDqfY",
-     "date": "2026-12-04T17:49:11Z"
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T14:48:33Z"
     }
    ]
   },
   {
-   "text": "Several videos are labelled #AD and link to a paid Fantasy Football Hub season pass or discount. Treat the tips as sponsored content.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=vtOaGhwnaAg",
-     "date": "2026-12-05T11:08:13Z"
-    }
-   ]
-  },
-  {
-   "text": "A team news video asks whether to start or bench two named players before the Gameweek 14 deadline. Check official team news yourself before you decide.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
-     "date": "2026-12-04T15:31:47Z"
-    }
-   ]
-  },
-  {
-   "text": "The creator says a last-season rank of 588th, with best ranks listed as 588 and 1294. Past results do not predict this season.",
+   "text": "One creator's video covers popular players people are buying or selling, and says to sell one player now.",
    "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
+     "date": "2026-12-03T09:16:17Z"
+    }
+   ]
+  },
+  {
+   "text": "One creator's past results list a best rank of 588 and a last season rank of 588th.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,18 +59,18 @@
  ],
  "differences": [
   {
-   "text": "Videos promote a Free Hit team in one place, while another video advises a normal team selection and transfers. The creator's advice is not one clear plan.",
+   "text": "One video says a Free Hit 'rescued' a team, while another asks whether to captain a player. These are one creator's takes, not shared facts.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=165-_9PDqfY",
-     "date": "2026-12-04T17:49:11Z"
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T14:48:33Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-05T11:44:47Z",
+ "updated": "2026-12-06T15:40:13Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
