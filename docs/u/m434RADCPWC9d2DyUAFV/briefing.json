@@ -1,19 +1,30 @@
 {
- "headline": "Gameweek 14 has already started, so this window is for planning Gameweek 15, not for last-minute Gameweek 14 moves.",
+ "headline": "Gameweek 15 is the current focus, and this channel's videos mostly push active transfers and team picks, with some Free Hit talk.",
  "points": [
   {
-   "text": "Most of these videos are about Gameweek 14 and Free Hit teams. Gameweek 14 is over, so treat them as past reading.",
-   "label": "ai interpretation",
+   "text": "Gameweek 15 planning is under way. One creator is asking whether to sell Jackson.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T14:48:33Z"
+     "url": "https://www.youtube.com/watch?v=oE15mYs1Q84",
+     "date": "2026-12-07T09:09:53Z"
     }
    ]
   },
   {
-   "text": "The channel behind several videos says it has a Free Hit team and uses a Free Hit in Gameweek 14.",
+   "text": "Gameweek 14 is done. One creator reacted to the results and started looking ahead to Gameweek 15.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T19:41:56Z"
+    }
+   ]
+  },
+  {
+   "text": "One creator's team picks for Gameweek 14 used a Free Hit. Several of the same creator's videos say Free Hit is active.",
    "label": "reported",
    "sources": [
     {
@@ -24,53 +35,31 @@
    ]
   },
   {
-   "text": "One creator says they start a weekly routine by reviewing the latest Gameweek and then looking ahead to the next one.",
-   "label": "opinion",
+   "text": "A 15-minute routine could be: check team news, make one or two safe transfers, then trust your gut before the deadline.",
+   "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T14:48:33Z"
-    }
-   ]
-  },
-  {
-   "text": "One creator's video covers popular players people are buying or selling, and says to sell one player now.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=CS8qjSFbw4M",
-     "date": "2026-12-03T09:16:17Z"
-    }
-   ]
-  },
-  {
-   "text": "One creator's past results list a best rank of 588 and a last season rank of 588th.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=vtuWywqmq3w",
-     "date": "2026-12-04T08:35:49Z"
+     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
+     "date": "2026-12-04T15:31:47Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "One video says a Free Hit 'rescued' a team, while another asks whether to captain a player. These are one creator's takes, not shared facts.",
+   "text": "Videos from one creator push different moves, such as selling Palmer or keeping Jackson and Isak. Each is one view, not a shared plan.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T14:48:33Z"
+     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
+     "date": "2026-12-04T15:31:47Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-06T15:40:13Z",
+ "updated": "2026-12-07T10:43:25Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
