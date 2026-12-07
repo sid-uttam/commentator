@@ -1,19 +1,30 @@
 {
- "headline": "Gameweek 15 is the current focus, and this channel's videos mostly push active transfers and team picks, with some Free Hit talk.",
+ "headline": "Your weekly FPL choices are mostly about a few key calls: Jackson, the Free Hit, and who to start.",
  "points": [
   {
-   "text": "Gameweek 15 planning is under way. One creator is asking whether to sell Jackson.",
+   "text": "One creator covers a Gameweek 15 review of 12 early lessons, plus a question on whether to sell Jackson.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=oE15mYs1Q84",
-     "date": "2026-12-07T09:09:53Z"
+     "url": "https://www.youtube.com/watch?v=DoHZkC5oVAk",
+     "date": "2026-12-07T18:48:46Z"
     }
    ]
   },
   {
-   "text": "Gameweek 14 is done. One creator reacted to the results and started looking ahead to Gameweek 15.",
+   "text": "A creator's Gameweek 14 team used the Free Hit chip, and he also discussed whether Isak and Jackson should start or bench.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
+     "date": "2026-12-04T15:31:47Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator's Gameweek 15 review says Bruno rescued the Free Hit, but the material gives no details on how.",
    "label": "opinion",
    "sources": [
     {
@@ -24,42 +35,31 @@
    ]
   },
   {
-   "text": "One creator's team picks for Gameweek 14 used a Free Hit. Several of the same creator's videos say Free Hit is active.",
+   "text": "The same creator's transfer tips and team picks are sponsored content, marked as an ad.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=vtOaGhwnaAg",
-     "date": "2026-12-05T11:08:13Z"
-    }
-   ]
-  },
-  {
-   "text": "A 15-minute routine could be: check team news, make one or two safe transfers, then trust your gut before the deadline.",
-   "label": "ai interpretation",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
-     "date": "2026-12-04T15:31:47Z"
+     "url": "https://www.youtube.com/watch?v=DoHZkC5oVAk",
+     "date": "2026-12-07T18:48:46Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Videos from one creator push different moves, such as selling Palmer or keeping Jackson and Isak. Each is one view, not a shared plan.",
+   "text": "Sources disagree on Bruno: one video calls him a Free Hit rescuer for Gameweek 15, while another frames him as a risky captain choice against DCL.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
-     "date": "2026-12-04T15:31:47Z"
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T19:41:56Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-07T10:43:25Z",
+ "updated": "2026-12-07T20:36:53Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
