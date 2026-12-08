@@ -1,8 +1,8 @@
 {
- "headline": "Gameweek 15 is close, and the main talk is about Rogers, Jackson and whether to sell or hold them.",
+ "headline": "One creator's Gameweek 15 transfer ideas point to selling Jackson and maybe Rogers, but these are opinions from a sponsored channel, not confirmed news.",
  "points": [
   {
-   "text": "One creator says Rogers may be worth selling before Gameweek 15. This is a view from one video, not a confirmed fact.",
+   "text": "Several videos from one channel discuss selling Jackson and Rogers before Gameweek 15. These are personal views, not team news.",
    "label": "opinion",
    "sources": [
     {
@@ -13,8 +13,42 @@
    ]
   },
   {
-   "text": "One creator asks whether Jackson should be sold. The same creator shares early thoughts, but the material gives no firm answer.",
-   "label": "opinion",
+   "text": "The channel's Gameweek 15 videos are all paid-promoted. Check any tool or offer they mention before you act on it.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=yZWWM7Ry8NY",
+     "date": "2026-12-08T19:17:02Z"
+    }
+   ]
+  },
+  {
+   "text": "The same channel reports a Free Hit was used in Gameweek 14, with Bruno named as a key pick. This is the creator's own account.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T19:41:56Z"
+    }
+   ]
+  },
+  {
+   "text": "For a 15-minute weekly routine, pick one or two changes you can explain. Keep your team stable unless news clearly backs a move.",
+   "label": "ai interpretation",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=yZWWM7Ry8NY",
+     "date": "2026-12-08T19:17:02Z"
+    }
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "text": "Video 4 calls selling Jackson a clear move. Video 8 asks whether Isak and Jackson should start or bench, so the view on Jackson is not fixed.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -22,55 +56,10 @@
      "date": "2026-12-07T09:09:53Z"
     }
    ]
-  },
-  {
-   "text": "Team news for Isak and Jackson, start or bench, was discussed ahead of Gameweek 14. Check the latest lineup news before you pick.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=VmwHd4c9tKc",
-     "date": "2026-12-04T15:31:47Z"
-    }
-   ]
-  },
-  {
-   "text": "One creator used a Free Hit in Gameweek 14 and reacted to the results. Free Hit is a one-week chip that lets you reset your team.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T19:41:56Z"
-    }
-   ]
-  },
-  {
-   "text": "A 12-point roundup of lessons ahead of Gameweek 15 is available. The list itself is not in the material.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=DoHZkC5oVAk",
-     "date": "2026-12-07T18:48:46Z"
-    }
-   ]
-  }
- ],
- "differences": [
-  {
-   "text": "One creator frames Bruno and Free Hit as a rescue in Gameweek 14, while another frames the same move as a live reaction to results.",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T19:41:56Z"
-    }
-   ]
   }
  ],
  "angles": [],
- "updated": "2026-12-08T08:59:00Z",
+ "updated": "2026-12-08T21:46:23Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
