@@ -1,19 +1,30 @@
 {
- "headline": "Your weekly FPL choices are mostly about a few key calls: Jackson, the Free Hit, and who to start.",
+ "headline": "Gameweek 15 is close, and the main talk is about Rogers, Jackson and whether to sell or hold them.",
  "points": [
   {
-   "text": "One creator covers a Gameweek 15 review of 12 early lessons, plus a question on whether to sell Jackson.",
+   "text": "One creator says Rogers may be worth selling before Gameweek 15. This is a view from one video, not a confirmed fact.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=DoHZkC5oVAk",
-     "date": "2026-12-07T18:48:46Z"
+     "url": "https://www.youtube.com/watch?v=Ojc-wXdteO8",
+     "date": "2026-12-08T08:23:39Z"
     }
    ]
   },
   {
-   "text": "A creator's Gameweek 14 team used the Free Hit chip, and he also discussed whether Isak and Jackson should start or bench.",
+   "text": "One creator asks whether Jackson should be sold. The same creator shares early thoughts, but the material gives no firm answer.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=oE15mYs1Q84",
+     "date": "2026-12-07T09:09:53Z"
+    }
+   ]
+  },
+  {
+   "text": "Team news for Isak and Jackson, start or bench, was discussed ahead of Gameweek 14. Check the latest lineup news before you pick.",
    "label": "reported",
    "sources": [
     {
@@ -24,7 +35,7 @@
    ]
   },
   {
-   "text": "The creator's Gameweek 15 review says Bruno rescued the Free Hit, but the material gives no details on how.",
+   "text": "One creator used a Free Hit in Gameweek 14 and reacted to the results. Free Hit is a one-week chip that lets you reset your team.",
    "label": "opinion",
    "sources": [
     {
@@ -35,7 +46,7 @@
    ]
   },
   {
-   "text": "The same creator's transfer tips and team picks are sponsored content, marked as an ad.",
+   "text": "A 12-point roundup of lessons ahead of Gameweek 15 is available. The list itself is not in the material.",
    "label": "reported",
    "sources": [
     {
@@ -48,7 +59,7 @@
  ],
  "differences": [
   {
-   "text": "Sources disagree on Bruno: one video calls him a Free Hit rescuer for Gameweek 15, while another frames him as a risky captain choice against DCL.",
+   "text": "One creator frames Bruno and Free Hit as a rescue in Gameweek 14, while another frames the same move as a live reaction to results.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,7 +70,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-07T20:36:53Z",
+ "updated": "2026-12-08T08:59:00Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
