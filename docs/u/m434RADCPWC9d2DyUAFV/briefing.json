@@ -1,8 +1,30 @@
 {
- "headline": "One creator's Gameweek 15 transfer ideas point to selling Jackson and maybe Rogers, but these are opinions from a sponsored channel, not confirmed news.",
+ "headline": "Gameweek 15 is the next decision point, and several creators are debating a Free Hit and whether to sell Jackson or Rogers.",
  "points": [
   {
-   "text": "Several videos from one channel discuss selling Jackson and Rogers before Gameweek 15. These are personal views, not team news.",
+   "text": "Several creators are previewing Gameweek 15 and talking about transfers. Keep your decisions short and simple.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=-T_lqyAIPzs",
+     "date": "2026-12-09T09:39:13Z"
+    }
+   ]
+  },
+  {
+   "text": "One creator suggests selling Jackson. This is one personal view, so check it against your own team before acting.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=oE15mYs1Q84",
+     "date": "2026-12-07T09:09:53Z"
+    }
+   ]
+  },
+  {
+   "text": "One creator asks whether you should get rid of Rogers. Treat this as one opinion, not a clear answer.",
    "label": "opinion",
    "sources": [
     {
@@ -13,18 +35,7 @@
    ]
   },
   {
-   "text": "The channel's Gameweek 15 videos are all paid-promoted. Check any tool or offer they mention before you act on it.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=yZWWM7Ry8NY",
-     "date": "2026-12-08T19:17:02Z"
-    }
-   ]
-  },
-  {
-   "text": "The same channel reports a Free Hit was used in Gameweek 14, with Bruno named as a key pick. This is the creator's own account.",
+   "text": "A Free Hit is active in one creator's own team this week. Many people are discussing whether to use one, but the material does not show what most players will do.",
    "label": "reported",
    "sources": [
     {
@@ -35,20 +46,20 @@
    ]
   },
   {
-   "text": "For a 15-minute weekly routine, pick one or two changes you can explain. Keep your team stable unless news clearly backs a move.",
-   "label": "ai interpretation",
+   "text": "Fans are talking about Bruno in the Free Hit and the captain choice between Bruno and DCL. This shows what people discuss, not who will score.",
+   "label": "fan view",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=yZWWM7Ry8NY",
-     "date": "2026-12-08T19:17:02Z"
+     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
+     "date": "2026-12-06T19:41:56Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Video 4 calls selling Jackson a clear move. Video 8 asks whether Isak and Jackson should start or bench, so the view on Jackson is not fixed.",
+   "text": "One creator's sell calls on Jackson and Rogers are framed as tips, while another's Gameweek 14 review praises a Bruno-led Free Hit. Their views on Bruno and transfers do not match.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,7 +70,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-08T21:46:23Z",
+ "updated": "2026-12-09T10:24:30Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
