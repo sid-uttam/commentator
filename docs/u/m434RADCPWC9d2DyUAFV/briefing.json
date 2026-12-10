@@ -1,8 +1,8 @@
 {
- "headline": "Gameweek 15 is the current focus, and creators are split on whether to sell Jackson or make a small change, so a short, simple weekly check fits well.",
+ "headline": "Gameweek 15 is the focus: this creator channel is pushing transfer ideas on Jackson and Rogers, but nothing here is confirmed.",
  "points": [
   {
-   "text": "A channel's Gameweek 15 previews cover news, hot topics and transfer ideas. Its main theme is whether to sell Jackson.",
+   "text": "One creator channel posts several Gameweek 15 videos on transfers. They cover selling Jackson, possibly buying Thiago, and selling Rogers.",
    "label": "reported",
    "sources": [
     {
@@ -13,7 +13,7 @@
    ]
   },
   {
-   "text": "One creator says a £4.1m penalty-taking defender is a Gameweek 15 talking point.",
+   "text": "The same creator says a £4.1m penalty-taking defender is in the news. The video does not give details in the material.",
    "label": "reported",
    "sources": [
     {
@@ -24,19 +24,8 @@
    ]
   },
   {
-   "text": "One creator suggests a few popular players to buy or sell, including Rogers. Treat these as ideas, not orders.",
+   "text": "The creator says he reacted to Gameweek 14 and the Free Hit, and that Bruno rescued it. This is his personal take.",
    "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=Ojc-wXdteO8",
-     "date": "2026-12-08T08:23:39Z"
-    }
-   ]
-  },
-  {
-   "text": "One creator tips a Free Hit played in Gameweek 14, with Bruno named as a key pick. Check if you still have a Free Hit.",
-   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -46,7 +35,7 @@
    ]
   },
   {
-   "text": "Keep your 15-minute window simple: check news, pick one small change or none, then trust your gut before the deadline.",
+   "text": "For a 15-minute weekly routine, a safe choice is to pick one clear move and keep the rest of the team. Trust your own read over hype.",
    "label": "ai interpretation",
    "sources": [
     {
@@ -59,7 +48,7 @@
  ],
  "differences": [
   {
-   "text": "One channel leans toward selling Jackson, while another asks whether to swap Jackson for Thiago. The advice is not the same.",
+   "text": "The videos disagree on Jackson. One asks whether to transfer him to Thiago, another asks whether to sell him. Both are creator opinions.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -70,7 +59,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-10T11:25:09Z",
+ "updated": "2026-12-10T17:25:34Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
