@@ -1,19 +1,30 @@
 {
- "headline": "Gameweek 15 is the focus: this creator channel is pushing transfer ideas on Jackson and Rogers, but nothing here is confirmed.",
+ "headline": "Gameweek 15 is coming, and this creator channel's videos are mostly about transfers and team picks, with some ads.",
  "points": [
   {
-   "text": "One creator channel posts several Gameweek 15 videos on transfers. They cover selling Jackson, possibly buying Thiago, and selling Rogers.",
+   "text": "Several videos from one channel, Let's Talk FPL, cover Gameweek 15 transfers, team picks and team news.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=JUzeBMujQFE",
-     "date": "2026-12-10T08:45:14Z"
+     "url": "https://www.youtube.com/watch?v=7VDx9SpfoZY",
+     "date": "2026-12-11T15:27:45Z"
     }
    ]
   },
   {
-   "text": "The same creator says a £4.1m penalty-taking defender is in the news. The video does not give details in the material.",
+   "text": "The channel's videos discuss possible sales of Van Dijk, Konsa, Jackson and Rogers. These are the creator's views, not confirmed news.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=7VDx9SpfoZY",
+     "date": "2026-12-11T15:27:45Z"
+    }
+   ]
+  },
+  {
+   "text": "One video mentions a £4.1m penalty-taking defender as a hot topic. The material gives no further detail.",
    "label": "reported",
    "sources": [
     {
@@ -24,31 +35,20 @@
    ]
   },
   {
-   "text": "The creator says he reacted to Gameweek 14 and the Free Hit, and that Bruno rescued it. This is his personal take.",
-   "label": "opinion",
+   "text": "Each of these videos carries a paid sponsorship label (#AD) for a season pass.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=gcdEUWwFoWk",
-     "date": "2026-12-06T19:41:56Z"
-    }
-   ]
-  },
-  {
-   "text": "For a 15-minute weekly routine, a safe choice is to pick one clear move and keep the rest of the team. Trust your own read over hype.",
-   "label": "ai interpretation",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=JUzeBMujQFE",
-     "date": "2026-12-10T08:45:14Z"
+     "url": "https://www.youtube.com/watch?v=7VDx9SpfoZY",
+     "date": "2026-12-11T15:27:45Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "The videos disagree on Jackson. One asks whether to transfer him to Thiago, another asks whether to sell him. Both are creator opinions.",
+   "text": "The videos disagree on whether to sell Jackson. One asks about a transfer to Thiago, another asks if it is time to sell him.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,7 +59,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-10T17:25:34Z",
+ "updated": "2026-12-11T15:33:51Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
