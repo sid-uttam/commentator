@@ -1,31 +1,20 @@
 {
- "headline": "Gameweek 15 is coming, and this creator channel's videos are mostly about transfers and team picks, with some ads.",
+ "headline": "Gameweek 15 is the focus this week, and several videos say to check team news before the deadline.",
  "points": [
   {
-   "text": "Several videos from one channel, Let's Talk FPL, cover Gameweek 15 transfers, team picks and team news.",
+   "text": "Several videos cover Gameweek 15 team news and transfer ideas, with the most recent posted 12 Dec.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=7VDx9SpfoZY",
-     "date": "2026-12-11T15:27:45Z"
+     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
+     "date": "2026-12-12T11:27:31Z"
     }
    ]
   },
   {
-   "text": "The channel's videos discuss possible sales of Van Dijk, Konsa, Jackson and Rogers. These are the creator's views, not confirmed news.",
+   "text": "One creator says a £4.1m penalty-taking defender is worth a look this week.",
    "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=7VDx9SpfoZY",
-     "date": "2026-12-11T15:27:45Z"
-    }
-   ]
-  },
-  {
-   "text": "One video mentions a £4.1m penalty-taking defender as a hot topic. The material gives no further detail.",
-   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -35,7 +24,7 @@
    ]
   },
   {
-   "text": "Each of these videos carries a paid sponsorship label (#AD) for a season pass.",
+   "text": "One creator names Van Dijk as having a team news update, but the video gives no details in the material.",
    "label": "reported",
    "sources": [
     {
@@ -44,11 +33,33 @@
      "date": "2026-12-11T15:27:45Z"
     }
    ]
+  },
+  {
+   "text": "A few videos suggest selling or buying specific players, such as Palmer, Gibbs-White, Konsa and Rogers.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
+     "date": "2026-12-12T11:27:31Z"
+    }
+   ]
+  },
+  {
+   "text": "Many of these videos are sponsored, and the channel's past season rank is shown as 588th.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
+     "date": "2026-12-12T11:27:31Z"
+    }
+   ]
   }
  ],
  "differences": [
   {
-   "text": "The videos disagree on whether to sell Jackson. One asks about a transfer to Thiago, another asks if it is time to sell him.",
+   "text": "One creator suggests a move from Jackson to Thiago, while others focus on selling Palmer or Rogers. These are individual views, not a shared plan.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,7 +70,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-11T15:33:51Z",
+ "updated": "2026-12-12T12:37:01Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
