@@ -1,54 +1,20 @@
 {
- "headline": "Gameweek 16 is the next decision, and the material is mostly creator videos about transfers, with little hard team news.",
+ "headline": "Gameweek 16 is the next decision; these videos are one creator's pre-deadline takes, so keep your weekly changes small.",
  "points": [
   {
-   "text": "Most of this material is from one creator's channel. Its videos cover transfers, team picks and sell calls for Gameweeks 15 and 16.",
+   "text": "The creator's channel is running a Gameweek 16 series. Early thoughts and a live reaction stream are posted for the coming round.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=zOKwdRPLHNc",
-     "date": "2026-12-13T20:59:14Z"
+     "url": "https://www.youtube.com/watch?v=TkmZGYHHmqo",
+     "date": "2026-12-14T09:45:15Z"
     }
    ]
   },
   {
-   "text": "The creator's Gameweek 16 stream reviews Gameweek 15 results and asks whether to hold or sell Jackson.",
+   "text": "The creator says a few changes are being considered, such as selling Palmer and buying Gibbs-White. These are opinions, not facts.",
    "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=zOKwdRPLHNc",
-     "date": "2026-12-13T20:59:14Z"
-    }
-   ]
-  },
-  {
-   "text": "A Gameweek 15 preview mentions a £4.1m defender who takes penalties. The video gives no further detail in the material.",
-   "label": "reported",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=-T_lqyAIPzs",
-     "date": "2026-12-09T09:39:13Z"
-    }
-   ]
-  },
-  {
-   "text": "For a 15-minute weekly routine, the creator's videos are a lot of sell and buy ideas. Pick one or two checks and make a gut call.",
-   "label": "ai interpretation",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=zOKwdRPLHNc",
-     "date": "2026-12-13T20:59:14Z"
-    }
-   ]
-  }
- ],
- "differences": [
-  {
-   "text": "Videos frame the same players in different ways: some ask whether to sell, others ask whether to hold or buy. The creator's own view changes between videos.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -56,10 +22,44 @@
      "date": "2026-12-12T13:38:42Z"
     }
    ]
+  },
+  {
+   "text": "A Gameweek 15 team selection video and a transfer tips video are also posted. Their picks are one creator's view.",
+   "label": "opinion",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=66xmw9Acw0E",
+     "date": "2026-12-10T16:54:53Z"
+    }
+   ]
+  },
+  {
+   "text": "The creator's channel is sponsored. Each video includes a paid promotion for a Fantasy Football Hub Season Pass.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=TkmZGYHHmqo",
+     "date": "2026-12-14T09:45:15Z"
+    }
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "text": "Some videos suggest a player to sell or buy, while others suggest holding. The creator's advice changes from one video to the next.",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=zOKwdRPLHNc",
+     "date": "2026-12-13T21:53:31Z"
+    }
+   ]
   }
  ],
  "angles": [],
- "updated": "2026-12-13T21:05:51Z",
+ "updated": "2026-12-14T10:00:30Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
