@@ -1,20 +1,20 @@
 {
- "headline": "Gameweek 16 is the focus now, and this creator's videos are all about early thoughts, hold-or-sell calls and team picks.",
+ "headline": "Gameweek 16 is the next decision point, and creators are split on whether to hold or sell key players like Palmer and Jackson.",
  "points": [
   {
-   "text": "One creator's channel is posting many Gameweek 16 videos, covering early thoughts, a 12-point roundup and a kneejerk reaction to Gameweek 15.",
+   "text": "Gameweek 16 is the next round to plan for. Several creators are discussing transfers ahead of it.",
    "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=uoWVlGHZS1Y",
-     "date": "2026-12-14T17:58:16Z"
+     "url": "https://www.youtube.com/watch?v=HCWKcu1O1SY",
+     "date": "2026-12-15T08:56:18Z"
     }
    ]
   },
   {
-   "text": "The creator's Gameweek 15 videos covered sell calls on Palmer and Konsa, a Gibbs-White buy idea, and a Van Dijk team news update.",
-   "label": "reported",
+   "text": "One creator says Palmer may be a sell, and suggests Gibbs-White as a buy.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -24,19 +24,31 @@
    ]
   },
   {
-   "text": "The creator's own Gameweek 15 team was shown in a video, with a suggested Jackson to Thiago transfer discussed.",
+   "text": "One creator asks whether Jackson should be held or sold after a hat-trick in Gameweek 15.",
    "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=66xmw9Acw0E",
-     "date": "2026-12-10T16:54:53Z"
+     "url": "https://www.youtube.com/watch?v=zOKwdRPLHNc",
+     "date": "2026-12-13T21:53:31Z"
     }
    ]
   },
   {
-   "text": "The creator says the last season rank was 588th, and lists best ranks of 588, 1294 and 4935.",
-   "label": "reported",
+   "text": "A simple routine: check team news, make one or two calm moves, then stop. This suits a 15-minute weekly window.",
+   "label": "ai interpretation",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=HCWKcu1O1SY",
+     "date": "2026-12-15T08:56:18Z"
+    }
+   ]
+  }
+ ],
+ "differences": [
+  {
+   "text": "One creator says Rogers and Palmer should come in. Another suggests selling Palmer. Views on Palmer differ.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -44,33 +56,10 @@
      "date": "2026-12-14T09:45:15Z"
     }
    ]
-  },
-  {
-   "text": "Preview videos cover a £4.1m penalty-taking defender, presented as a key pick idea.",
-   "label": "opinion",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=-T_lqyAIPzs",
-     "date": "2026-12-09T09:39:13Z"
-    }
-   ]
-  }
- ],
- "differences": [
-  {
-   "text": "The creator's Gameweek 15 videos are framed around sell and buy calls, while the Gameweek 16 videos focus on early thoughts. Both come from the same single channel.",
-   "sources": [
-    {
-     "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
-     "date": "2026-12-12T13:38:42Z"
-    }
-   ]
   }
  ],
  "angles": [],
- "updated": "2026-12-14T19:16:02Z",
+ "updated": "2026-12-15T11:16:19Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
