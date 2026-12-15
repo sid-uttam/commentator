@@ -1,19 +1,19 @@
 {
- "headline": "Gameweek 16 is the next decision point, and creators are split on whether to hold or sell key players like Palmer and Jackson.",
+ "headline": "Gameweek 16 is close, and this creator's videos are mostly transfer tips for Palmer, Ødegaard, Rogers and Jackson.",
  "points": [
   {
-   "text": "Gameweek 16 is the next round to plan for. Several creators are discussing transfers ahead of it.",
-   "label": "reported",
+   "text": "Several videos from one creator, Let's Talk FPL, cover Gameweek 16 transfers. Each one is a personal view, not a fixed plan.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=HCWKcu1O1SY",
-     "date": "2026-12-15T08:56:18Z"
+     "url": "https://www.youtube.com/watch?v=xqswlWLrgCQ",
+     "date": "2026-12-15T18:54:44Z"
     }
    ]
   },
   {
-   "text": "One creator says Palmer may be a sell, and suggests Gibbs-White as a buy.",
+   "text": "The creator's video titles suggest debate over selling Palmer and buying Gibbs-White. These are opinions from a single creator.",
    "label": "opinion",
    "sources": [
     {
@@ -24,7 +24,7 @@
    ]
   },
   {
-   "text": "One creator asks whether Jackson should be held or sold after a hat-trick in Gameweek 15.",
+   "text": "The creator's videos on Jackson's hat-trick ask whether to hold or sell him. This is a single creator's opinion.",
    "label": "opinion",
    "sources": [
     {
@@ -35,20 +35,31 @@
    ]
   },
   {
-   "text": "A simple routine: check team news, make one or two calm moves, then stop. This suits a 15-minute weekly window.",
+   "text": "Videos from this creator carry a paid promotion label for a season pass. Treat the tips as one viewpoint.",
+   "label": "reported",
+   "sources": [
+    {
+     "name": "Let's Talk FPL",
+     "url": "https://www.youtube.com/watch?v=xqswlWLrgCQ",
+     "date": "2026-12-15T18:54:44Z"
+    }
+   ]
+  },
+  {
+   "text": "For a 15-minute weekly routine, pick one or two moves you understand, then check the team before the deadline.",
    "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=HCWKcu1O1SY",
-     "date": "2026-12-15T08:56:18Z"
+     "url": "https://www.youtube.com/watch?v=xqswlWLrgCQ",
+     "date": "2026-12-15T18:54:44Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "One creator says Rogers and Palmer should come in. Another suggests selling Palmer. Views on Palmer differ.",
+   "text": "Videos mention Palmer as both a player to keep (Early Thoughts) and a possible sale (Deadline Stream). Both are one creator's views.",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -59,7 +70,7 @@
   }
  ],
  "angles": [],
- "updated": "2026-12-15T11:16:19Z",
+ "updated": "2026-12-15T20:27:26Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
