@@ -1,30 +1,30 @@
 {
- "headline": "Gameweek 16 is close, and this creator's videos are mostly transfer tips for Palmer, Ødegaard, Rogers and Jackson.",
+ "headline": "Gameweek 16 is close, and this channel's videos mostly cover transfer and captain ideas; keep your 15-minute check simple and lean safe.",
  "points": [
   {
-   "text": "Several videos from one creator, Let's Talk FPL, cover Gameweek 16 transfers. Each one is a personal view, not a fixed plan.",
-   "label": "opinion",
+   "text": "The Let's Talk FPL channel posts several Gameweek 16 videos covering transfers, captain picks and chips. All of them are sponsored by a Fantasy Football Hub offer.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=xqswlWLrgCQ",
-     "date": "2026-12-15T18:54:44Z"
+     "url": "https://www.youtube.com/watch?v=wdv5JYSa6KE",
+     "date": "2026-12-16T09:47:10Z"
     }
    ]
   },
   {
-   "text": "The creator's video titles suggest debate over selling Palmer and buying Gibbs-White. These are opinions from a single creator.",
-   "label": "opinion",
+   "text": "The videos name Ødegaard, Rogers, Palmer and Villa as popular transfer talking points. Their names come from video titles, not from any confirmed news.",
+   "label": "reported",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
-     "date": "2026-12-12T13:38:42Z"
+     "url": "https://www.youtube.com/watch?v=HCWKcu1O1SY",
+     "date": "2026-12-15T08:56:18Z"
     }
    ]
   },
   {
-   "text": "The creator's videos on Jackson's hat-trick ask whether to hold or sell him. This is a single creator's opinion.",
+   "text": "The channel's own Gameweek 15 review reacted to Jackson's hat-trick and asked whether to hold or sell him. This is one creator's view, not a fixed rule.",
    "label": "opinion",
    "sources": [
     {
@@ -35,8 +35,8 @@
    ]
   },
   {
-   "text": "Videos from this creator carry a paid promotion label for a season pass. Treat the tips as one viewpoint.",
-   "label": "reported",
+   "text": "A safe approach is to pick one or two changes you understand, then stop. Trust your gut for the final decision, since the videos disagree on who to buy.",
+   "label": "ai interpretation",
    "sources": [
     {
      "name": "Let's Talk FPL",
@@ -46,31 +46,31 @@
    ]
   },
   {
-   "text": "For a 15-minute weekly routine, pick one or two moves you understand, then check the team before the deadline.",
-   "label": "ai interpretation",
+   "text": "Creators talk about selling Palmer and buying Gibbs-White, and about selling Konsa. These are opinions from one channel, so treat them as ideas to check, not instructions.",
+   "label": "opinion",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=xqswlWLrgCQ",
-     "date": "2026-12-15T18:54:44Z"
+     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
+     "date": "2026-12-12T13:38:42Z"
     }
    ]
   }
  ],
  "differences": [
   {
-   "text": "Videos mention Palmer as both a player to keep (Early Thoughts) and a possible sale (Deadline Stream). Both are one creator's views.",
+   "text": "One Gameweek 15 video says sell Palmer, while a Gameweek 16 video says Palmer is in. The channel frames the same player both ways across uploads.",
    "sources": [
     {
      "name": "Let's Talk FPL",
-     "url": "https://www.youtube.com/watch?v=TkmZGYHHmqo",
-     "date": "2026-12-14T09:45:15Z"
+     "url": "https://www.youtube.com/watch?v=Qud-bOrhs9o",
+     "date": "2026-12-12T13:38:42Z"
     }
    ]
   }
  ],
  "angles": [],
- "updated": "2026-12-15T20:27:26Z",
+ "updated": "2026-12-16T12:27:26Z",
  "model": "claude-haiku-5-5",
  "items": 8
 }
